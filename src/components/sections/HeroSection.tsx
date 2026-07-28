@@ -1,0 +1,100 @@
+import { Button, Chip } from '@heroui/react'
+import { ArrowRight } from 'lucide-react'
+
+export function HeroSection() {
+  return (
+    <section className="relative px-4 pb-20 pt-16 sm:px-8 sm:pt-28 lg:pb-28">
+      {/* Glow meshes using new cyan/blue theme colors */}
+      <div className="pointer-events-none absolute -left-32 -top-32 h-[450px] w-[450px] rounded-full bg-[radial-gradient(circle,oklch(78.00%_0.1600_225.00/0.12),transparent_70%)]" />
+      <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,oklch(78.00%_0.1600_225.00/0.08),transparent_70%)]" />
+
+      <div className="mx-auto max-w-6xl relative z-10">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Info Column */}
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
+            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              Juan Peñalver <br />
+              <span className="bg-gradient-to-r from-primary via-primary/80 to-indigo-400 bg-clip-text text-transparent">
+                Web & Integraciones
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              Frontend Software Engineer especializado en React y arquitecturas modernas. Desarrollo aplicaciones escalables, automatizo procesos e integro APIs, ERPs y CRMs para transformar necesidades de negocio en soluciones eficientes y de alto rendimiento.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#proyectos">
+                <Button
+                  size="lg"
+                  className="gap-2 font-bold shadow-lg shadow-primary/10 transition-all hover:scale-105"
+                  style={{
+                    backgroundColor: 'oklch(78.00% 0.1600 225.00)',
+                    color: 'oklch(15% 0.0300 225.00)'
+                  }}
+                >
+                  Ver Proyectos
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </a>
+              <a href="#contacto">
+                <Button size="lg" variant="outline" className="gap-2 border-border hover:bg-surface-secondary/40 font-semibold transition-all hover:scale-105">
+                  Hablemos
+                </Button>
+              </a>
+            </div>
+
+            {/* Technologies quick summary */}
+            <div className="mt-8 pt-6 border-t border-border/40 w-full grid grid-cols-3 gap-4 text-xs text-muted">
+              <div>
+                <span className="block font-bold text-foreground text-sm">Frontend</span>
+                React · TypeScript · Tailwind CSS
+              </div>
+              <div>
+                <span className="block font-bold text-foreground text-sm">Backend</span>
+                Node.js · Java · SQL Server
+              </div>
+              <div>
+                <span className="block font-bold text-foreground text-sm">DevOps & Sync</span>
+                Docker · Azure DevOps · n8n
+              </div>
+            </div>
+          </div>
+
+          {/* Right Visual Column (Styled Professional Photo Avatar) */}
+          <div className="lg:col-span-5 flex justify-center items-center relative" data-aos="fade-left">
+            {/* Geometric decoration in background */}
+            <div className="absolute inset-0 bg-foreground/5 rounded-full blur-3xl pointer-events-none" />
+
+            {/* Image Frame Container */}
+            <div className="relative w-72 h-72 sm:w-80 sm:h-80 group animate-float">
+              <div className="absolute inset-0 rounded-3xl bg-foreground/10 blur-2xl group-hover:bg-foreground/15 transition-all duration-500" />
+
+              {/* The Photo Frame */}
+              <div className="relative w-full h-full rounded-4xl border border-border/40 bg-background/20 backdrop-blur-sm transition-transform duration-500 hover:scale-[1.02] shadow-2xl overflow-hidden flex items-center justify-center p-2">
+                <img
+                  src="/profile.webp"
+                  alt="Juan Peñalver"
+                  className="w-full h-full object-cover rounded-[1.4rem]"
+                />
+                {/* Subtle overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent pointer-events-none" />
+              </div>
+
+              {/* Floating Tech Logos */}
+              <div className="absolute -top-6 -left-6 rounded-2xl bg-surface/80 border border-border/50 p-3 shadow-xl backdrop-blur-md flex items-center justify-center animate-float-delayed">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" className="w-8 h-8 drop-shadow-sm" />
+              </div>
+              <div className="absolute top-1/3 -right-8 rounded-2xl bg-surface/80 border border-border/50 p-3 shadow-xl backdrop-blur-md flex items-center justify-center animate-float-reverse">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" className="w-8 h-8 drop-shadow-sm" />
+              </div>
+              <div className="absolute -bottom-6 left-12 rounded-2xl bg-surface/80 border border-border/50 p-3 shadow-xl backdrop-blur-md flex items-center justify-center animate-float">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" className="w-8 h-8 drop-shadow-sm" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
