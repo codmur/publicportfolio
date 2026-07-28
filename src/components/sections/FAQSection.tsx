@@ -1,4 +1,5 @@
 import { Card } from '@heroui/react'
+import { faqs } from '#/data/faqs'
 
 export function FAQSection() {
   return (
@@ -14,20 +15,7 @@ export function FAQSection() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              q: '¿Tienes disponibilidad para remoto?',
-              a: 'Sí, tengo experiencia trabajando de forma 100% remota y cuento con habilidades de comunicación síncrona y asíncrona para integrarme rápidamente en equipos.'
-            },
-            {
-              q: '¿Cómo manejas el control de versiones y despliegue?',
-              a: 'Trabajo principalmente con Git, GitLab y Gitea para gestionar ramas y repositorios. Para desplegar y automatizar, utilizo contenedores Docker y configuraciones en Azure DevOps y Jenkins.'
-            },
-            {
-              q: '¿Qué experiencia tienes integrando ERPs?',
-              a: 'He desarrollado soluciones para la sincronización de inventario, clientes, pedidos y facturación entre portales web y A3ERP, optimizando los flujos de gestión empresarial.'
-            }
-          ].map((faq, index) => (
+          {faqs.map((faq, index) => (
             <Card key={faq.q} className="h-full border border-border/60 bg-surface transition-all duration-300 hover:shadow-sm" data-aos="fade-up" data-aos-delay={index * 100}>
               <Card.Header className="pt-5 px-5">
                 <Card.Title className="text-sm font-bold text-foreground leading-snug">{faq.q}</Card.Title>

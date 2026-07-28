@@ -1,5 +1,16 @@
-import { Button, Chip } from '@heroui/react'
+import { Button } from '@heroui/react'
 import { ArrowRight } from 'lucide-react'
+
+/**
+ * Logos flotantes del hero.
+ * TODO: se sirven desde jsdelivr — descargarlos a /public/tech/ para eliminar
+ * la conexión a un tercero en la ruta crítica. Ver MEJORAS.md
+ */
+const floatingLogos = [
+  { name: 'React', icon: 'react/react-original.svg', className: '-top-6 -left-6 animate-float-delayed' },
+  { name: 'Node.js', icon: 'nodejs/nodejs-original.svg', className: 'top-1/3 -right-8 animate-float-reverse' },
+  { name: 'Docker', icon: 'docker/docker-original.svg', className: '-bottom-6 left-12 animate-float' },
+]
 
 export function HeroSection() {
   return (
@@ -72,9 +83,16 @@ export function HeroSection() {
 
               {/* The Photo Frame */}
               <div className="relative w-full h-full rounded-4xl border border-border/40 bg-background/20 backdrop-blur-sm transition-transform duration-500 hover:scale-[1.02] shadow-2xl overflow-hidden flex items-center justify-center p-2">
+                {/* Imagen LCP: se prioriza y nunca se difiere.
+                    TODO: el original es 2048x2048 (298 KB) para mostrarse a
+                    320 px — reescalar a 640px. Ver MEJORAS.md */}
                 <img
                   src="/profile.webp"
-                  alt="Juan Peñalver"
+                  alt="Juan Peñalver, desarrollador web full stack en Murcia"
+                  width={320}
+                  height={320}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover rounded-[1.4rem]"
                 />
                 {/* Subtle overlay */}
@@ -82,15 +100,22 @@ export function HeroSection() {
               </div>
 
               {/* Floating Tech Logos */}
-              <div className="absolute -top-6 -left-6 rounded-2xl bg-surface/80 border border-border/50 p-3 shadow-xl backdrop-blur-md flex items-center justify-center animate-float-delayed">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" className="w-8 h-8 drop-shadow-sm" />
-              </div>
-              <div className="absolute top-1/3 -right-8 rounded-2xl bg-surface/80 border border-border/50 p-3 shadow-xl backdrop-blur-md flex items-center justify-center animate-float-reverse">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" className="w-8 h-8 drop-shadow-sm" />
-              </div>
-              <div className="absolute -bottom-6 left-12 rounded-2xl bg-surface/80 border border-border/50 p-3 shadow-xl backdrop-blur-md flex items-center justify-center animate-float">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" className="w-8 h-8 drop-shadow-sm" />
-              </div>
+              {floatingLogos.map(({ name, icon, className }) => (
+                <div
+                  key={name}
+                  className={`absolute rounded-2xl bg-surface/80 border border-border/50 p-3 shadow-xl backdrop-blur-md flex items-center justify-center ${className}`}
+                >
+                  <img
+                    src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${icon}`}
+                    alt={name}
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-8 h-8 drop-shadow-sm"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>

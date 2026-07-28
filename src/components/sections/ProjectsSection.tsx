@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { Button, Card, Modal } from '@heroui/react'
 import { Carousel } from '@heroui-pro/react'
-import { CodeXml, Github, ExternalLink as LinkIcon, Lock } from 'lucide-react'
-import { defaultProjects, dummyImages } from '#/data/projects'
+import { CodeXml, ExternalLink as LinkIcon, Lock } from 'lucide-react'
+import { defaultProjects, type Project } from '#/data/projects'
 
 export function ProjectsSection() {
   const [activeProjCategory, setActiveProjCategory] = useState('Todos')
   const [visibleCount, setVisibleCount] = useState(6)
 
-  const [selectedProjectForModal, setSelectedProjectForModal] = useState<any | null>(null)
+  const [selectedProjectForModal, setSelectedProjectForModal] = useState<Project | null>(null)
   const [isOpen, setIsOpen] = useState(false)
   const onOpen = () => setIsOpen(true)
   const onOpenChange = (open: boolean) => setIsOpen(open)
@@ -43,7 +43,7 @@ export function ProjectsSection() {
             <Button
               key={cat}
               size="sm"
-              variant={activeProjCategory === cat ? 'solid' : 'outline'}
+              variant={activeProjCategory === cat ? 'primary' : 'outline'}
               onPress={() => handleCategoryChange(cat)}
               className={`font-semibold transition-all ${activeProjCategory === cat
                 ? 'bg-primary text-primary-foreground font-bold'
@@ -79,14 +79,16 @@ export function ProjectsSection() {
                 <div className="px-6 pb-4">
                   <Carousel opts={{ loop: true }} type="modal">
                     <Carousel.Content>
-                      {project.images.map((image: { alt: string; src: string }, i: number) => (
-                        <Carousel.Item key={i}>
+                      {project.images.map((image, i) => (
+                        <Carousel.Item key={image.src}>
                           <div className="overflow-hidden rounded-xl shadow-md border border-border/50">
                             <img
-                              alt={image.alt}
+                              alt={`${project.title} — ${image.alt}`}
                               className="aspect-[16/10] w-full select-none object-cover transition-transform duration-500 hover:scale-105 cursor-pointer"
                               draggable={false}
                               src={image.src}
+                              loading={index < 3 && i === 0 ? undefined : 'lazy'}
+                              decoding="async"
                               onClick={() => {
                                 setSelectedProjectForModal(project)
                                 onOpen()
@@ -187,14 +189,15 @@ export function ProjectsSection() {
                     <div className="w-full h-full flex items-center justify-center">
                       <Carousel opts={{ loop: true }} className="w-full">
                         <Carousel.Content>
-                          {selectedProjectForModal.images.map((image: { alt: string; src: string }, i: number) => (
-                            <Carousel.Item key={i}>
+                          {selectedProjectForModal.images.map((image) => (
+                            <Carousel.Item key={image.src}>
                               <div className="flex items-center justify-center h-[50vh] sm:h-[65vh]">
                                 <img
-                                  alt={image.alt}
+                                  alt={`${selectedProjectForModal.title} — ${image.alt}`}
                                   className="max-h-full max-w-full object-contain rounded-lg border border-border/20 shadow-md"
                                   draggable={false}
                                   src={image.src}
+                                  decoding="async"
                                 />
                               </div>
                             </Carousel.Item>
@@ -209,7 +212,7 @@ export function ProjectsSection() {
 
                 <Modal.Footer className="border-t border-border/40 pt-4 flex justify-end">
                   <Button
-                    variant="flat"
+                    variant="secondary"
                     className="font-semibold text-foreground hover:bg-surface-secondary"
                     onPress={() => onOpenChange(false)}
                   >

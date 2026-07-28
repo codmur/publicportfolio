@@ -1,10 +1,9 @@
 import { Button, Card } from "@heroui/react";
 import { createFileRoute } from "@tanstack/react-router";
-import { seo, GEO_KEYWORDS, organizationJsonLd } from '#/lib/seo'
+import { seo, GEO_KEYWORDS, SITE_URL, breadcrumbJsonLd } from '#/lib/seo'
 import {
 	ArrowRight,
 	Award,
-	BadgeCheck,
 	Cpu,
 	Mail,
 	MapPin,
@@ -13,20 +12,22 @@ import {
 	Server,
 	Settings,
 	Calendar,
-	BookOpen
 } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
-	head: () => ({
-		meta: seo({
+	head: () =>
+		seo({
 			title: 'Sobre Mí · Trayectoria y Experiencia de Juan Peñalver',
 			description:
 				'Conoce mi trayectoria profesional como Desarrollador Web & DevOps. Experiencia en integración ERP y desarrollo frontend/backend.',
 			keywords: `trayectoria desarrollador, Juan Peñalver, DAW, IES Dos Mares, JNC, NTT Data, ${GEO_KEYWORDS}`,
 			canonicalPath: '/about',
-			jsonLd: organizationJsonLd,
+			type: 'profile',
+			jsonLd: breadcrumbJsonLd([
+				{ name: 'Inicio', url: `${SITE_URL}/` },
+				{ name: 'Sobre mí', url: `${SITE_URL}/about` },
+			]),
 		}),
-	}),
 	component: AboutPage,
 });
 

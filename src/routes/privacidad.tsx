@@ -1,18 +1,16 @@
 import { Button, Card } from "@heroui/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Lock, Server, ShieldCheck } from "lucide-react";
+import { seo } from "#/lib/seo";
 
 export const Route = createFileRoute("/privacidad")({
-	head: () => ({
-		meta: [
-			{ title: "Política de Privacidad · Dev Portfolio" },
-			{
-				name: "description",
-				content:
-					"Información legal sobre el tratamiento de datos personales en el portfolio de acuerdo con el RGPD.",
-			},
-		],
-	}),
+	head: () =>
+		seo({
+			title: "Política de Privacidad · Juan Peñalver",
+			description:
+				"Información legal sobre el tratamiento de datos personales en el portfolio de acuerdo con el RGPD.",
+			canonicalPath: "/privacidad",
+		}),
 	component: PrivacidadPage,
 });
 

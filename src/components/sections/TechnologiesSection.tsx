@@ -6,24 +6,43 @@ function TechCard({ tech, index }: { tech: typeof technologies[0], index: number
   const [isOpen, setIsOpen] = useState(false)
 
   return (
+    // Card no expone `isPressable`/`onPress` en HeroUI v3: se hace accesible a
+    // mano para que la tarjeta siga siendo operable por teclado.
     <Card
-      isPressable
-      onPress={() => setIsOpen(!isOpen)}
-      className="border border-border/60 bg-surface shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 h-full w-full"
+      role="button"
+      tabIndex={0}
+      aria-expanded={isOpen}
+      onClick={() => setIsOpen(!isOpen)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          setIsOpen(!isOpen)
+        }
+      }}
+      className="cursor-pointer border border-border/60 bg-surface shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 h-full w-full"
       data-aos="fade-up"
       data-aos-delay={index * 50}
     >
       <Card.Content className="p-4 flex flex-col justify-center items-center text-center gap-2 w-full h-full">
         <div className="flex gap-3 justify-center items-center mb-1">
-          {tech.icons.map((url, i) => (
-            <img key={i} src={url} alt={tech.name} className="w-8 h-8 object-contain drop-shadow-sm" />
+          {tech.icons.map((url) => (
+            <img
+              key={url}
+              src={url}
+              alt={tech.name}
+              width={32}
+              height={32}
+              loading="lazy"
+              decoding="async"
+              className="w-8 h-8 object-contain drop-shadow-sm"
+            />
           ))}
         </div>
-        <h4 className="text-sm font-bold text-foreground leading-tight">{tech.name}</h4>
-        
+        <h3 className="text-sm font-bold text-foreground leading-tight">{tech.name}</h3>
+
         <div className="flex flex-wrap justify-center gap-1.5 mt-1">
-          <Chip size="sm" variant="flat" color="primary" className="text-[9px] h-5 px-1.5">{tech.level}</Chip>
-          <Chip size="sm" variant="flat" color="default" className="text-[9px] h-5 px-1.5">{tech.category}</Chip>
+          <Chip size="sm" variant="soft" color="accent" className="text-[9px] h-5 px-1.5">{tech.level}</Chip>
+          <Chip size="sm" variant="soft" color="default" className="text-[9px] h-5 px-1.5">{tech.category}</Chip>
         </div>
 
         {isOpen && (
@@ -63,7 +82,7 @@ export function TechnologiesSection() {
               <Button
                 key={cat}
                 size="sm"
-                variant={activeTechCategory === cat ? 'solid' : 'outline'}
+                variant={activeTechCategory === cat ? 'primary' : 'outline'}
                 onPress={() => setActiveTechCategory(cat)}
                 className={`font-semibold transition-all ${activeTechCategory === cat
                   ? 'bg-primary text-primary-foreground font-bold'

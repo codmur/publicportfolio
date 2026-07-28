@@ -1,10 +1,19 @@
-export const dummyImages = [
-  { alt: "Captura 1", src: "https://nextuipro.nyc3.cdn.digitaloceanspaces.com/components-images/shoes/product-view/1.jpeg" },
-  { alt: "Captura 2", src: "https://nextuipro.nyc3.cdn.digitaloceanspaces.com/components-images/shoes/product-view/2.jpeg" },
-  { alt: "Captura 3", src: "https://nextuipro.nyc3.cdn.digitaloceanspaces.com/components-images/shoes/product-view/3.jpeg" },
-  { alt: "Captura 4", src: "https://nextuipro.nyc3.cdn.digitaloceanspaces.com/components-images/shoes/product-view/4.jpeg" },
-  { alt: "Captura 5", src: "https://nextuipro.nyc3.cdn.digitaloceanspaces.com/components-images/shoes/product-view/5.jpeg" },
-]
+export interface ProjectImage {
+  alt: string
+  src: string
+}
+
+export interface Project {
+  id: string
+  title: string
+  description: string
+  category: 'Frontend' | 'Backend' | 'Full Stack' | 'Automatización' | 'Mobile'
+  tags: string[]
+  githubUrl: string
+  liveUrl: string
+  isCustom: boolean
+  images?: ProjectImage[]
+}
 
 export const removebgImages = [
   { alt: "Captura 1", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/v1783596873/bgremovelanding.png" },
@@ -69,7 +78,7 @@ export const pickingImage = [
   { alt: "Captura 3", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/v1783603749/Captura_de_pantalla_2026-07-09_151651_vd10e8.png" },
 ]
 
-export const defaultProjects = [
+export const defaultProjects: Project[] = [
   {
     id: 'p3',
     title: 'FindYourPilot',
@@ -98,7 +107,7 @@ export const defaultProjects = [
     description: 'Aplicación web impulsada por IA para eliminar fondos de imágenes al instante.',
     category: 'Frontend',
     tags: ['TanStack Start', 'IA', 'Auth', 'Supabase', 'Paraglide Intl'],
-    githubUrl: '#',
+    githubUrl: 'https://github.com/codmur/removebackgroung',
     liveUrl: 'https://bgremove.p3n4lv3r.es/',
     isCustom: false,
     images: removebgImages,

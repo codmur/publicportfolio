@@ -8,18 +8,16 @@ import {
 	ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
+import { seo } from "#/lib/seo";
 
 export const Route = createFileRoute("/cookies")({
-	head: () => ({
-		meta: [
-			{ title: "Política de Cookies · Dev Portfolio" },
-			{
-				name: "description",
-				content:
-					"Información técnica sobre el uso de cookies propias y de terceros, incluyendo analíticas de sesión en el portfolio.",
-			},
-		],
-	}),
+	head: () =>
+		seo({
+			title: "Política de Cookies · Juan Peñalver",
+			description:
+				"Información técnica sobre el uso de cookies propias y de terceros, incluyendo analíticas de sesión en el portfolio.",
+			canonicalPath: "/cookies",
+		}),
 	component: CookiesPage,
 });
 

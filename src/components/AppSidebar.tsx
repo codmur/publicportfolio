@@ -1,4 +1,4 @@
-import { Button, cn } from "@heroui/react";
+import { Button } from "@heroui/react";
 import { Sidebar, useSidebar } from "@heroui-pro/react/sidebar";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
@@ -8,7 +8,6 @@ import {
 	FolderGit2,
 	Cpu,
 	User,
-	Linkedin,
 	FileText,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
