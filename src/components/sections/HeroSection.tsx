@@ -26,7 +26,7 @@ export function HeroSection() {
           <div className="flex flex-col items-start text-left lg:col-span-7">
             <p className="animate-rise mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3.5 py-1.5 text-sm font-semibold text-foreground">
               <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
-              Programador Web3 en Trustyfy
+              Programador web
             </p>
 
             <h1 className="animate-rise text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground [animation-delay:80ms] sm:text-5xl lg:text-6xl">
