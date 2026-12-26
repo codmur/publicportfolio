@@ -14,6 +14,10 @@ import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
+import { Route as EnCookiesRouteImport } from './routes/en.cookies'
+import { Route as EnAboutRouteImport } from './routes/en.about'
 
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
@@ -40,6 +44,26 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPrivacyRoute = EnPrivacyRouteImport.update({
+  id: '/en/privacy',
+  path: '/en/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnCookiesRoute = EnCookiesRouteImport.update({
+  id: '/en/cookies',
+  path: '/en/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/en/about',
+  path: '/en/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +71,10 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/privacidad': typeof PrivacidadRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/cookies': typeof EnCookiesRoute
+  '/en/privacy': typeof EnPrivacyRoute
+  '/en/': typeof EnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +82,10 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/privacidad': typeof PrivacidadRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/cookies': typeof EnCookiesRoute
+  '/en/privacy': typeof EnPrivacyRoute
+  '/en': typeof EnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +94,45 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/privacidad': typeof PrivacidadRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/cookies': typeof EnCookiesRoute
+  '/en/privacy': typeof EnPrivacyRoute
+  '/en/': typeof EnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/cookies' | '/privacidad' | '/robots.txt'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/cookies'
+    | '/privacidad'
+    | '/robots.txt'
+    | '/en/about'
+    | '/en/cookies'
+    | '/en/privacy'
+    | '/en/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/cookies' | '/privacidad' | '/robots.txt'
-  id: '__root__' | '/' | '/about' | '/cookies' | '/privacidad' | '/robots.txt'
+  to:
+    | '/'
+    | '/about'
+    | '/cookies'
+    | '/privacidad'
+    | '/robots.txt'
+    | '/en/about'
+    | '/en/cookies'
+    | '/en/privacy'
+    | '/en'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/cookies'
+    | '/privacidad'
+    | '/robots.txt'
+    | '/en/about'
+    | '/en/cookies'
+    | '/en/privacy'
+    | '/en/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +141,10 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   PrivacidadRoute: typeof PrivacidadRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
+  EnAboutRoute: typeof EnAboutRoute
+  EnCookiesRoute: typeof EnCookiesRoute
+  EnPrivacyRoute: typeof EnPrivacyRoute
+  EnIndexRoute: typeof EnIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +184,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/privacy': {
+      id: '/en/privacy'
+      path: '/en/privacy'
+      fullPath: '/en/privacy'
+      preLoaderRoute: typeof EnPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/cookies': {
+      id: '/en/cookies'
+      path: '/en/cookies'
+      fullPath: '/en/cookies'
+      preLoaderRoute: typeof EnCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/en/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +221,10 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   PrivacidadRoute: PrivacidadRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  EnAboutRoute: EnAboutRoute,
+  EnCookiesRoute: EnCookiesRoute,
+  EnPrivacyRoute: EnPrivacyRoute,
+  EnIndexRoute: EnIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

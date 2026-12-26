@@ -1,16 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Github, Linkedin, ExternalLink } from "lucide-react";
 import { Wordmark } from "./Wordmark";
-
-const footerLinks = [
-	{ to: "/#proyectos", label: "Proyectos" },
-	{ to: "/#servicios", label: "Servicios" },
-	{ to: "/about", label: "Sobre mí" },
-	{ to: "/#tecnologias", label: "Tecnologías" },
-	{ to: "/#contacto", label: "Contacto" },
-];
+import { localePath, useLocale, useT } from "#/i18n";
 
 export default function Footer() {
+	const { footer: t, nav } = useT();
+	const locale = useLocale();
+	const path = (to: string) => localePath(locale, to);
+	const footerLinks = [
+		{ to: "/#proyectos", label: nav.projects },
+		{ to: "/#servicios", label: nav.services },
+		{ to: "/about", label: nav.about },
+		{ to: "/#tecnologias", label: nav.technologies },
+		{ to: "/#contacto", label: nav.contact },
+	];
 	const year = new Date().getFullYear();
 
 	return (
@@ -20,26 +23,26 @@ export default function Footer() {
 					{/* Brand */}
 					<div>
 						<Link
-							to="/"
+							to={path("/") as "/"}
 							className="group mb-4 flex items-center gap-2.5 no-underline"
 						>
 							<Wordmark />
 						</Link>
 						<p className="max-w-xs text-sm leading-relaxed text-muted">
-							Webs, productos con IA y automatizaciones. Desde San Javier, Murcia.
+							{t.text}
 						</p>
 					</div>
 
 					{/* Nav */}
 					<div>
 						<p className="mb-3 text-sm font-semibold text-foreground">
-							En esta web
+							{t.here}
 						</p>
 						<ul className="flex flex-col gap-2">
 							{footerLinks.map(({ to, label }) => (
 								<li key={to + label}>
 									<a
-										href={to}
+										href={path(to)}
 										className="text-sm text-muted no-underline transition-colors duration-150 hover:text-foreground"
 									>
 										{label}
@@ -52,7 +55,7 @@ export default function Footer() {
 					{/* Contact & Socials */}
 					<div>
 						<p className="mb-3 text-sm font-semibold text-foreground">
-							Contacto
+							{t.contact}
 						</p>
 						<div className="flex flex-col gap-3">
 							<a
@@ -88,28 +91,28 @@ export default function Footer() {
 
 				{/* Bottom bar */}
 				<div className="flex flex-col items-center justify-between gap-4 border-t border-border/30 pt-6 text-sm text-muted sm:flex-row">
-					<p>© {year} Juan Peñalver. Todos los derechos reservados.</p>
+					<p>© {year} Juan Peñalver. {t.rights}</p>
 					<div className="flex flex-wrap gap-x-6 gap-y-2">
 						<Link
-							to="/privacidad"
+							to={path("/privacidad") as "/privacidad"}
 							className="no-underline hover:text-foreground transition-colors"
 						>
-							Política de Privacidad
+							{t.privacy}
 						</Link>
 						<Link
-							to="/cookies"
+							to={path("/cookies") as "/cookies"}
 							className="no-underline hover:text-foreground transition-colors"
 						>
-							Política de Cookies
+							{t.cookies}
 						</Link>
 						<a
-							href="/#contacto"
+							href={path("/#contacto")}
 							className="no-underline hover:text-foreground transition-colors"
 						>
-							Contacto
+							{t.contact}
 						</a>
 					</div>
-					<p>Diseñado en React + TypeScript + Tailwind v4</p>
+					<p>{t.made}</p>
 				</div>
 			</div>
 		</footer>

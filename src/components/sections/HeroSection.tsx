@@ -5,15 +5,11 @@ import { HeroBackdrop } from '#/components/hero/HeroBackdrop'
 import { HeroPortrait } from '#/components/hero/HeroPortrait'
 import { Enye } from '#/components/Wordmark'
 import { defaultProjects } from '#/data/projects'
+import { useT } from '#/i18n'
 import { RotatingText } from '#/components/motion/RotatingText'
 
-const facts = [
-  { value: '5 años', label: 'programando' },
-  { value: `${defaultProjects.length} proyectos`, label: 'en esta web' },
-  { value: 'Remoto', label: 'o en Murcia' },
-]
-
 export function HeroSection() {
+  const t = useT().hero
   // Una sola pausa para todo lo que se mueve en la portada.
   const [paused, setPaused] = useState(false)
 
@@ -26,22 +22,21 @@ export function HeroSection() {
           <div className="flex flex-col items-start text-left lg:col-span-7">
             <p className="animate-rise mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3.5 py-1.5 text-sm font-semibold text-foreground">
               <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
-              Programador web
+              {t.badge}
             </p>
 
             <h1 className="animate-rise text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground [animation-delay:80ms] sm:text-5xl lg:text-6xl">
-              Soy Juan Pe
+              {t.before}
               <Enye />
-              alver. Desarrollo{' '}
+              {t.after}{' '}
               <RotatingText
-                phrases={['webs y aplicaciones', 'productos con IA', 'interfaces Web3', 'automatizaciones']}
+                phrases={t.phrases}
                 className="text-brand"
               />
             </h1>
 
             <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-muted [animation-delay:160ms] sm:text-xl">
-              Desde San Javier, junto al Mar Menor. Diseño, programo y publico el producto entero, de
-              la primera pantalla al servidor.
+              {t.text}
             </p>
 
             <div className="animate-rise mt-8 flex flex-wrap items-center gap-4 [animation-delay:240ms]">
@@ -50,7 +45,7 @@ export function HeroSection() {
                   size="lg"
                   className="gap-2 bg-primary font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-105"
                 >
-                  Ver proyectos
+                  {t.seeProjects}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </a>
@@ -60,16 +55,18 @@ export function HeroSection() {
                   variant="outline"
                   className="gap-2 border-border font-semibold transition-all hover:scale-105 hover:bg-surface-secondary/40"
                 >
-                  Escríbeme
+                  {t.write}
                 </Button>
               </a>
             </div>
 
             <dl className="animate-rise mt-12 flex gap-x-6 whitespace-nowrap sm:gap-x-10 [animation-delay:320ms]">
-              {facts.map(({ value, label }) => (
+              {t.facts.map(({ value, label }) => (
                 <div key={value} className="flex flex-col-reverse">
                   <dt className="text-sm text-muted sm:text-base">{label}</dt>
-                  <dd className="text-lg font-bold text-foreground sm:text-xl">{value}</dd>
+                  <dd className="text-lg font-bold text-foreground sm:text-xl">
+                    {value.replace('{projects}', String(defaultProjects.length))}
+                  </dd>
                 </div>
               ))}
             </dl>

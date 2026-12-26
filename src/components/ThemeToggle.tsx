@@ -1,6 +1,7 @@
 import { Button } from '@heroui/react'
 import { MoonIcon, SunIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useT } from '#/i18n'
 
 type ThemeMode = 'light' | 'dark' | 'auto'
 
@@ -36,6 +37,7 @@ function applyThemeMode(mode: ThemeMode) {
 }
 
 export default function ThemeToggle() {
+  const t = useT().nav
   const [mode, setMode] = useState<ThemeMode>('auto')
 
   useEffect(() => {
@@ -66,10 +68,7 @@ export default function ThemeToggle() {
     window.localStorage.setItem('theme', nextMode)
   }
 
-  const label =
-    mode === 'auto'
-      ? 'Theme mode: auto (system). Click to switch to light mode.'
-      : `Theme mode: ${mode}. Click to switch mode.`
+  const label = { auto: t.themeAuto, light: t.themeLight, dark: t.themeDark }[mode]
 
   return (
     <Button

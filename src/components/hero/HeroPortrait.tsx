@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { Pause, Play } from 'lucide-react'
+import { useT } from '#/i18n'
 import type { HeroScene } from './scene'
 
 /**
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function HeroPortrait({ paused, onTogglePaused }: Props) {
+  const t = useT().hero
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const photoRef = useRef<HTMLImageElement>(null)
   const sceneRef = useRef<HeroScene | null>(null)
@@ -63,7 +65,7 @@ export function HeroPortrait({ paused, onTogglePaused }: Props) {
         <img
           ref={photoRef}
           src="/profile-hero.webp"
-          alt="Juan Peñalver, desarrollador web full stack en Murcia"
+          alt={t.photoAlt}
           width={1000}
           height={941}
           fetchPriority="high"
@@ -81,7 +83,7 @@ export function HeroPortrait({ paused, onTogglePaused }: Props) {
         <button
           type="button"
           onClick={onTogglePaused}
-          aria-label={paused ? 'Reanudar la animación' : 'Pausar la animación'}
+          aria-label={paused ? t.resume : t.pause}
           className="absolute bottom-0 right-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/70 text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
         >
           {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}

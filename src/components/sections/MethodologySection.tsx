@@ -1,35 +1,17 @@
 import { Reveal } from '#/components/motion/Reveal'
+import { useT } from '#/i18n'
 import { SectionHeading } from './SectionHeading'
 
-const steps = [
-  {
-    title: 'Entender',
-    text: 'Hablamos de qué necesitas, quién lo va a usar y qué sistemas hay que conectar.',
-  },
-  {
-    title: 'Construir',
-    text: 'Avanzo por partes que puedes ir viendo, con código ordenado y fácil de mantener.',
-  },
-  {
-    title: 'Conectar',
-    text: 'Lo enlazo con las herramientas que ya usas y automatizo las tareas repetitivas.',
-  },
-  {
-    title: 'Publicar',
-    text: 'Lo pongo en línea y dejo preparado el camino para sacar nuevas versiones sin sustos.',
-  },
-]
-
 export function MethodologySection() {
+  const t = useT().method
+
   return (
     <section className="border-t border-border/40 px-4 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading title="Cómo trabajo">
-          Cuatro pasos, para que sepas en todo momento en qué punto estamos.
-        </SectionHeading>
+        <SectionHeading title={t.title}>{t.text}</SectionHeading>
 
         <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(({ title, text }, index) => (
+          {t.steps.map(({ title, text }, index) => (
             <li key={title}>
               <Reveal delay={index * 0.1} className="border-t-2 border-primary pt-5">
                 <span aria-hidden className="text-base font-semibold text-brand">

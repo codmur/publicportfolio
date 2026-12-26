@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check, Images } from 'lucide-react'
 import { Reveal } from '#/components/motion/Reveal'
+import { useT } from '#/i18n'
 import type { Project } from '#/data/projects'
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 
 /** Proyecto destacado: imagen grande y lo que aporta, en tres puntos. */
 export function FeaturedProject({ project, flipped, onOpenGallery }: Props) {
+  const t = useT().projects
   const { title, summary, highlights = [], images = [], tags, liveUrl } = project
   const [cover] = images
 
@@ -26,7 +28,7 @@ export function FeaturedProject({ project, flipped, onOpenGallery }: Props) {
         <button
           type="button"
           onClick={() => onOpenGallery(project)}
-          aria-label={`Ver capturas de ${title}`}
+          aria-label={`${t.seeShots} ${title}`}
           className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-border shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <img
@@ -41,7 +43,7 @@ export function FeaturedProject({ project, flipped, onOpenGallery }: Props) {
           {images.length > 1 && (
             <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1.5 text-sm font-medium text-white">
               <Images aria-hidden className="h-4 w-4" />
-              {images.length} capturas
+              {images.length} {t.shots}
             </span>
           )}
         </button>
@@ -66,7 +68,7 @@ export function FeaturedProject({ project, flipped, onOpenGallery }: Props) {
             rel="noreferrer"
             className="mt-5 inline-flex items-center gap-1.5 text-base font-semibold text-brand underline-offset-4 hover:underline"
           >
-            Abrir {title}
+            {t.open} {title}
             <ArrowUpRight aria-hidden className="h-4 w-4" />
           </a>
         )}

@@ -1,17 +1,19 @@
 import { Reveal } from '#/components/motion/Reveal'
-import { technologyGroups } from '#/data/technologies'
+import { useLocale, useT } from '#/i18n'
+import { getTechnologies } from '#/i18n/content'
 import { SectionHeading } from './SectionHeading'
 
 export function TechnologiesSection() {
+  const t = useT().technologies
+  const technologyGroups = getTechnologies(useLocale())
+
   return (
     <section
       id="tecnologias"
       className="scroll-mt-16 border-t border-border/40 px-4 py-20 sm:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading title="Tecnologías que uso">
-          Las que tengo entre manos y para qué uso cada una.
-        </SectionHeading>
+        <SectionHeading title={t.title}>{t.text}</SectionHeading>
 
         <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {technologyGroups.map(({ title, items }, index) => (

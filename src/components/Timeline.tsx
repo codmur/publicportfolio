@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { GrowingLine } from '#/components/motion/GrowingLine'
 import { Reveal } from '#/components/motion/Reveal'
+import { useT } from '#/i18n'
 import { SectionHeading } from '#/components/sections/SectionHeading'
 
 interface Entry {
@@ -9,48 +10,6 @@ interface Entry {
   place: string
   text: string
 }
-
-const experience: Entry[] = [
-  {
-    date: 'Septiembre 2026 – hoy',
-    title: 'Programador Web3',
-    place: 'Trustyfy',
-    text: 'Desarrollo la interfaz de la wallet (saldos, envíos, intercambios y tarjetas) y la conecto con blockchain para leer datos y firmar transacciones.',
-  },
-  {
-    date: '2024 – 2026',
-    title: 'Desarrollador full stack',
-    place: 'JNC · San Javier, Murcia',
-    text: 'Llevé el sistema interno de asistencia técnica, conectado con A3ERP, y creé aplicaciones a medida: CRM, preparación de pedidos, control horario y contabilidad.',
-  },
-  {
-    date: '2022 – 2024',
-    title: 'Desarrollador Middle',
-    place: 'NTT Data · Remoto',
-    text: 'Dos ascensos en poco más de un año. También di soporte y formación a otras áreas de la compañía.',
-  },
-  {
-    date: '2021 – 2022',
-    title: 'Desarrollador web',
-    place: 'NTT Data · Murcia',
-    text: 'Componentes React para la web comercial de una multinacional de la energía, en un equipo de 15 personas.',
-  },
-]
-
-const education: Entry[] = [
-  {
-    date: '2019 – 2021',
-    title: 'Grado Superior en Desarrollo de Aplicaciones Web',
-    place: 'IES Dos Mares · San Pedro del Pinatar, Murcia',
-    text: 'Interfaces, bases de datos y despliegue de aplicaciones.',
-  },
-  {
-    date: '2018 – 2019',
-    title: 'Administración de Sistemas Informáticos (sin finalizar)',
-    place: 'CIPF Carlos Tercero · Cartagena, Murcia',
-    text: 'Redes, sistemas y seguridad.',
-  },
-]
 
 function Entries({ items }: { items: Entry[] }) {
   return (
@@ -76,24 +35,24 @@ function Entries({ items }: { items: Entry[] }) {
 }
 
 export function Timeline() {
+  const t = useT().timeline
+
   return (
     <section
       id="timeline"
       className="scroll-mt-16 border-t border-border/40 bg-surface-secondary/30 px-4 py-20 sm:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading title="Mi trayectoria">
-          Dónde he trabajado y qué he hecho en cada sitio.
-        </SectionHeading>
+        <SectionHeading title={t.title}>{t.text}</SectionHeading>
 
         <div className="grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <h3 className="mb-6 text-lg font-bold text-foreground">Experiencia</h3>
-            <Entries items={experience} />
+            <h3 className="mb-6 text-lg font-bold text-foreground">{t.experienceTitle}</h3>
+            <Entries items={t.experience} />
           </Reveal>
           <Reveal className="lg:col-span-5" delay={0.1}>
-            <h3 className="mb-6 text-lg font-bold text-foreground">Formación</h3>
-            <Entries items={education} />
+            <h3 className="mb-6 text-lg font-bold text-foreground">{t.educationTitle}</h3>
+            <Entries items={t.education} />
           </Reveal>
         </div>
       </div>

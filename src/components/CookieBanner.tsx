@@ -1,6 +1,7 @@
 import { Button } from "@heroui/react";
 import { Info, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useT } from "#/i18n";
 
 const CLARITY_ID = "o6p6j3x9k5"; // ID de proyecto Clarity (se puede sustituir por el ID real de producción)
 
@@ -25,6 +26,7 @@ const loadClarity = () => {
 };
 
 export default function CookieBanner() {
+	const t = useT().cookies;
 	const [isVisible, setIsVisible] = useState(false);
 
 	useEffect(() => {
@@ -68,15 +70,12 @@ export default function CookieBanner() {
 						</div>
 						<div>
 							<h4 className="text-sm font-bold text-foreground md:text-base flex items-center gap-1.5">
-								Control de Cookies y Privacidad
+								{t.title}
 							</h4>
 							<p className="mt-1 text-xs leading-relaxed text-muted md:text-sm">
-								Utilizamos <strong>Microsoft Clarity</strong> y herramientas de
-								analítica interna para comprender cómo interactúas con nuestra
-								web y mejorar tu experiencia. Al aceptar, permites que
-								recopilemos datos anónimos sobre tu navegación. Puedes elegir
-								rechazar las cookies de analítica y continuar con la navegación
-								básica sin pérdidas de funcionalidad.
+								{t.before}
+								<strong>Microsoft Clarity</strong>
+								{t.after}
 							</p>
 						</div>
 					</div>
@@ -88,7 +87,7 @@ export default function CookieBanner() {
 							onPress={handleReject}
 							className="font-medium text-xs md:text-sm"
 						>
-							Rechazar analíticas
+							{t.reject}
 						</Button>
 						<Button
 							size="sm"
@@ -99,7 +98,7 @@ export default function CookieBanner() {
 								color: "var(--accent-foreground)",
 							}}
 						>
-							Aceptar todo
+							{t.accept}
 						</Button>
 					</div>
 				</div>
@@ -108,8 +107,7 @@ export default function CookieBanner() {
 				<div className="mt-3 flex items-center gap-1 border-t border-[oklch(55%_0.09_205/0.1)] pt-2.5 text-[10px] text-muted md:text-xs">
 					<Info className="h-3.5 w-3.5 text-brand" />
 					<span>
-						Cumplimos con el RGPD. Puedes cambiar de opinión borrando las
-						cookies de tu navegador en cualquier momento.
+						{t.note}
 					</span>
 				</div>
 			</div>

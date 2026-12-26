@@ -3,28 +3,33 @@ import { Button } from '@heroui/react'
 import { Sidebar } from '@heroui-pro/react/sidebar'
 import { FileText, Menu } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
+import { LanguageSwitch } from './LanguageSwitch'
 import { Wordmark } from './Wordmark'
+import { localePath, useLocale } from '#/i18n'
 
 /**
  * TopBar — shown only on mobile (md:hidden).
  * Contains the logo on the left, and actions (GitHub link, theme toggle, menu) on the right.
  */
 export default function TopBar() {
+  const home = localePath(useLocale(), '/')
+
   return (
     <header className="sticky top-0 z-40 flex items-center justify-between border-b border-border/40 bg-background/80 px-4 py-3 backdrop-blur-md md:hidden">
       {/* Gradient accent strip */}
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/15 to-transparent" />
 
       {/* Logo (left) */}
-      <Link to="/" className="flex items-center gap-2 no-underline shrink-0">
+      <Link to={home as '/'} className="flex items-center gap-2 no-underline shrink-0">
         <Wordmark />
       </Link>
 
       {/* Actions (right) */}
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2">
+        <LanguageSwitch />
         <ThemeToggle />
 
-        <a href="/CV-JuanPS.pdf" download="CV-JuanPS.pdf" className="no-underline">
+        <a href="/CV-JuanPS.pdf" download="CV-JuanPS.pdf" className="no-underline max-sm:hidden">
           <Button
             size="sm"
             variant="outline"

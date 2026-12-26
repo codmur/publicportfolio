@@ -4,7 +4,7 @@ Portfolio personal de **Juan Peñalver**, desarrollador web full stack y DevOps
 (Murcia / San Javier). Sitio estático prerenderizado, con SEO local, tema
 claro/oscuro y contenido en español.
 
-🔗 Producción: **https://juanpenalver.com**
+🔗 Producción: **https://juanpenalver.es**
 
 ---
 
@@ -147,7 +147,7 @@ export const Route = createFileRoute('/about')({
 | `FAQPage` | `index.tsx` | Genera resultados enriquecidos con las preguntas de la home |
 | `BreadcrumbList` | `about.tsx` | Migas de pan en el resultado de búsqueda |
 
-El `FAQPage` se construye desde `src/data/faqs.ts`, **la misma fuente** que
+El `FAQPage` se construye desde `src/i18n/es.ts` y `en.ts`, **la misma fuente** que
 renderiza `FAQSection`. Es intencionado: Google penaliza el structured data que
 no coincide con lo que ve el usuario, así que no pueden desincronizarse.
 
@@ -172,7 +172,7 @@ PDF del CV, que no son URLs indexables), están en el array `pages` de
 |---|---|
 | Un proyecto o sus capturas | `src/data/projects.ts` |
 | Las tecnologías de la grid | `src/data/technologies.ts` |
-| Las preguntas frecuentes | `src/data/faqs.ts` (actualiza sección **y** JSON-LD) |
+| Las preguntas frecuentes | `src/i18n/es.ts` y `en.ts` (actualiza sección **y** JSON-LD) |
 | El texto del hero | `src/components/sections/HeroSection.tsx` |
 | La trayectoria / timeline | `src/components/Timeline.tsx` |
 | Título o descripción de una página | El `seo({...})` de esa ruta |

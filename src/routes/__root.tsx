@@ -13,6 +13,7 @@ import CookieBanner from "../components/CookieBanner";
 import Footer from "../components/Footer";
 import TopBar from "../components/TopBar";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
+import { useLocale } from "../i18n";
 import appCss from "../styles.css?url";
 import { personJsonLd, websiteJsonLd } from "../lib/seo";
 
@@ -100,7 +101,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="es" suppressHydrationWarning>
+		<html lang={useLocale()} suppressHydrationWarning>
 			<head>
 				{/* Meta, links y JSON-LD se inyectan desde head() — ver arriba */}
 				<HeadContent />

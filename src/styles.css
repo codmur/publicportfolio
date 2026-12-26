@@ -45,7 +45,7 @@
 
 /*
  * Juan Peñalver — Theme Customization
- * Azul petróleo del Mar Menor y amarillo limón de la huerta (claro y oscuro).
+ * Azul petróleo y amarillo limón (claro y oscuro).
  * @see https://heroui.com/docs/react/getting-started/theming
  */
 
@@ -206,3 +206,50 @@ h3 {
   --warning: oklch(82.03% 0.1392 72.88);
   --warning-foreground: oklch(21.03% 0.0059 72.88);
 }
+
+/* ── Escena de «Sobre mí» (BuildScene) ─────────────────────────────────── */
+/* Un ciclo de 10 s; `--at` es el momento en que entra cada pieza. */
+@media (prefers-reduced-motion: no-preference) {
+  .build-type,
+  .build-pop,
+  .build-led,
+  .build-pulse { animation: 10s var(--at) infinite both; }
+  .build-type {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation-name: build-type;
+    animation-timing-function: ease-out;
+  }
+  .build-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: build-pop;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .build-led { animation-name: build-led; }
+  .build-pulse { animation-name: build-pulse; }
+  .build-caret { animation: build-caret 1s steps(1) infinite; }
+  .build[data-paused] * { animation-play-state: paused; }
+}
+.build-pulse { stroke-dasharray: 18 200; stroke-dashoffset: 18; }
+
+@keyframes build-type {
+  0% { transform: scaleX(0); opacity: 1; }
+  3%, 80% { transform: scaleX(1); opacity: 1; }
+  84%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes build-pop {
+  0% { transform: translateY(14px) scale(0.85); opacity: 0; }
+  4%, 62% { transform: none; opacity: 1; }
+  66%, 100% { transform: none; opacity: 0; }
+}
+@keyframes build-pulse {
+  0% { stroke-dashoffset: 18; }
+  11%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes build-led {
+  0%, 50%, 100% { opacity: 0.2; }
+  3%, 9%, 15%, 21%, 46% { opacity: 1; }
+  6%, 12%, 18% { opacity: 0.35; }
+}
+@keyframes build-caret { 50% { opacity: 0; } }

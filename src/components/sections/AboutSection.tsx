@@ -1,46 +1,51 @@
+import { ArrowRight } from 'lucide-react'
 import { Reveal } from '#/components/motion/Reveal'
-import { Enye } from '#/components/Wordmark'
+import { BuildScene } from '#/components/BuildScene'
+import { localePath, useLocale, useT } from '#/i18n'
 
 export function AboutSection() {
+  const { about: t, traits } = useT()
+  const locale = useLocale()
+
   return (
     <section
       id="sobre-mi"
-      className="scroll-mt-16 border-t border-border/40 px-4 py-20 sm:px-8 lg:py-28"
+      className="scroll-mt-16 border-t border-border/40 bg-surface-secondary/30 px-4 py-20 sm:px-8 lg:py-28"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal from="right" className="lg:col-span-5">
-          <div className="mx-auto max-w-sm overflow-hidden rounded-[2rem] bg-primary pt-8">
-            <img
-              src="/profile-about.webp"
-              alt="Juan Peñalver con los brazos cruzados"
-              width={800}
-              height={871}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full"
-            />
-          </div>
-        </Reveal>
+      <div className="mx-auto max-w-6xl">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal from="right" className="lg:col-span-5">
+            <BuildScene className="mx-auto aspect-square max-w-md rounded-[2rem]" />
+          </Reveal>
 
-        <Reveal className="lg:col-span-7" delay={0.1}>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-            De San Javier, y con <Enye />
-          </h2>
-          <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-muted">
-            <p>
-              Empecé en 2021 en un equipo de 15 personas que mantenía la web de una multinacional de
-              la energía. Después hice las herramientas que una empresa de aquí, de San Javier, usaba
-              cada día. Ahora programo en Web3.
-            </p>
-            <p>
-              Entre medias construyo mis propios productos: una calculadora para declarar criptos, un
-              mapa de pilotos de dron o un chat que responde con tus documentos.
-            </p>
-            <p className="font-semibold text-foreground">
-              Los pienso, los programo y los publico yo. Así trabajo también para los demás.
-            </p>
-          </div>
-        </Reveal>
+          <Reveal className="lg:col-span-7" delay={0.1}>
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+              {t.title}
+            </h2>
+            <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-muted">
+              {t.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+            <a
+              href={localePath(locale, '/about')}
+              className="mt-6 inline-flex items-center gap-1.5 text-base font-semibold text-brand underline-offset-4 hover:underline"
+            >
+              {t.more}
+              <ArrowRight aria-hidden className="h-4 w-4" />
+            </a>
+          </Reveal>
+        </div>
+
+        <h3 className="mt-20 text-2xl font-bold tracking-tight text-foreground">{t.traitsTitle}</h3>
+        <dl className="mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2">
+          {traits.slice(0, 4).map(({ title, text }, index) => (
+            <Reveal key={title} delay={(index % 2) * 0.08}>
+              <dt className="font-display text-xl font-bold text-foreground">{title}</dt>
+              <dd className="mt-1.5 max-w-md text-base leading-relaxed text-muted">{text}</dd>
+            </Reveal>
+          ))}
+        </dl>
       </div>
     </section>
   )

@@ -1,5 +1,5 @@
 /**
- * SEO utilities — juanpenalver.com
+ * SEO utilities — juanpenalver.es
  *
  * `seo()` devuelve el objeto `head()` COMPLETO de TanStack Start
  * (`meta` + `links` + `scripts`), no sólo el array de meta.
@@ -12,10 +12,12 @@
  * en `scripts`. Meterlos en `meta` genera etiquetas inválidas que Google ignora.
  */
 
+import { localeOf, pagePairs } from '#/i18n'
+
 /** Dominio de producción. Único sitio donde se define. */
-export const SITE_URL = 'https://juanpenalver.com'
+export const SITE_URL = 'https://juanpenalver.es'
 export const SITE_NAME = 'Juan Peñalver'
-export const DEFAULT_LOCALE = 'es_ES'
+const OG_LOCALES = { es: 'es_ES', en: 'en_GB' }
 
 /**
  * Usuario de X/Twitter (sin la @) para `twitter:site` y `twitter:creator`.
@@ -69,6 +71,17 @@ export interface SeoOptions {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
 }
 
+/** La misma página en cada idioma, para que el buscador muestre la que toca. */
+function alternates(path: string) {
+  const pair = pagePairs.find((p) => p.es === path || p.en === path)
+  if (!pair) return []
+  return [
+    { rel: 'alternate', hrefLang: 'es', href: SITE_URL + pair.es },
+    { rel: 'alternate', hrefLang: 'en', href: SITE_URL + pair.en },
+    { rel: 'alternate', hrefLang: 'x-default', href: SITE_URL + pair.en },
+  ]
+}
+
 export function seo({
   title,
   description,
@@ -115,7 +128,7 @@ export function seo({
     // ── Open Graph ──────────────────────────────────────────────────────────
     { property: 'og:type', content: type },
     { property: 'og:site_name', content: SITE_NAME },
-    { property: 'og:locale', content: DEFAULT_LOCALE },
+    { property: 'og:locale', content: OG_LOCALES[localeOf(canonicalPath)] },
     { property: 'og:url', content: canonical },
     { property: 'og:title', content: title },
     ...(description ? [{ property: 'og:description', content: description }] : []),
@@ -154,6 +167,7 @@ export function seo({
 
   const links: Array<Record<string, string>> = [
     { rel: 'canonical', href: canonical },
+    ...alternates(canonicalPath),
   ]
 
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
@@ -211,7 +225,7 @@ export const websiteJsonLd = {
   '@id': `${SITE_URL}/#website`,
   url: SITE_URL,
   name: SITE_NAME,
-  inLanguage: 'es-ES',
+  inLanguage: ['es', 'en'],
   publisher: { '@id': `${SITE_URL}/#juan-penalver` },
 }
 
