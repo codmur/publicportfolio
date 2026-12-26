@@ -2,6 +2,7 @@ import type { PointerEvent } from 'react'
 import { Card } from '@heroui/react'
 import { Carousel } from '@heroui-pro/react'
 import { ArrowUpRight, CodeXml } from 'lucide-react'
+import { useT } from '#/i18n'
 import type { Project } from '#/data/projects'
 
 interface ProjectCardProps {
@@ -17,6 +18,7 @@ function trackSpotlight(event: PointerEvent<HTMLDivElement>) {
 }
 
 export function ProjectCard({ project, onOpenGallery }: ProjectCardProps) {
+  const t = useT().projects
   const images = project.images ?? []
 
   return (
@@ -38,7 +40,7 @@ export function ProjectCard({ project, onOpenGallery }: ProjectCardProps) {
                 <Carousel.Item key={image.src}>
                   <button
                     type="button"
-                    aria-label={`Ampliar: ${project.title}, ${image.alt}`}
+                    aria-label={`${t.enlarge}: ${project.title}, ${image.alt}`}
                     onClick={() => onOpenGallery(project)}
                     className="block w-full cursor-pointer overflow-hidden rounded-xl shadow-md border border-border/50 focus-visible:outline-2 focus-visible:outline-primary"
                   >
@@ -78,10 +80,10 @@ export function ProjectCard({ project, onOpenGallery }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Abrir ${project.title}`}
+              aria-label={`${t.open} ${project.title}`}
               className="flex items-center gap-1.5 text-base font-semibold text-brand underline-offset-4 hover:underline"
             >
-              Abrir la web
+              {t.openSite}
               <ArrowUpRight aria-hidden className="h-4 w-4" />
             </a>
           )}
@@ -93,7 +95,7 @@ export function ProjectCard({ project, onOpenGallery }: ProjectCardProps) {
               className="flex items-center gap-1.5 text-base font-semibold text-muted underline-offset-4 hover:text-foreground hover:underline"
             >
               <CodeXml aria-hidden className="h-4 w-4" />
-              Ver código
+              {t.code}
             </a>
           )}
         </Card.Footer>

@@ -58,16 +58,6 @@ const apiRestNode = [
 
 ]
 
-const crmSat = [
-  { alt: "Captura 1", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/f_auto,q_auto,w_1280/v1783603792/kanban10_ghfzsc.webp" }
-]
-
-const pickingImage = [
-  { alt: "Captura 1", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/f_auto,q_auto,w_1280/v1783603750/Captura_de_pantalla_2026-07-09_151635_az5bhr.png" },
-  { alt: "Captura 2", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/f_auto,q_auto,w_1280/v1783603777/Captura_de_pantalla_2026-07-09_151643_o1j7bw.png" },
-  { alt: "Captura 3", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/f_auto,q_auto,w_1280/v1783603749/Captura_de_pantalla_2026-07-09_151651_vd10e8.png" },
-]
-
 export const defaultProjects: Project[] = [
   {
     id: 'hodlienda',
@@ -125,6 +115,17 @@ export const defaultProjects: Project[] = [
     images: [shot('rag-chat', 'Respuesta de prueba con tabla y fuentes citadas')],
   },
   {
+    id: 'bgremover',
+    title: 'BgRemover',
+    description:
+      'Quita el fondo de una foto con IA. La subes y la descargas recortada, en español o en inglés.',
+    category: 'IA',
+    tags: ['TanStack Start', 'Supabase', 'HeroUI', 'Paraglide'],
+    githubUrl: 'https://github.com/codmur/removebackgroung',
+    liveUrl: 'https://bgremove.p3n4lv3r.es/',
+    images: [shot('bgremover-portada', 'Portada con comparador de antes y después')],
+  },
+  {
     id: 'victoria-seguros',
     title: 'Victoria Seguros',
     description:
@@ -168,17 +169,6 @@ export const defaultProjects: Project[] = [
     ],
   },
   {
-    id: 'bgremover',
-    title: 'BgRemover',
-    description:
-      'Quita el fondo de una foto con IA. La subes y la descargas recortada, en español o en inglés.',
-    category: 'IA',
-    tags: ['TanStack Start', 'Supabase', 'HeroUI', 'Paraglide'],
-    githubUrl: 'https://github.com/codmur/removebackgroung',
-    liveUrl: 'https://bgremove.p3n4lv3r.es/',
-    images: [shot('bgremover-portada', 'Portada con comparador de antes y después')],
-  },
-  {
     id: 'esthelia',
     title: 'Esthelia Eventos',
     description:
@@ -189,31 +179,18 @@ export const defaultProjects: Project[] = [
     images: [shot('esthelia-portada', 'Portada')],
   },
   {
-    id: 'crm-sat',
-    title: 'CRM para asistencia técnica',
-    description:
-      'Gestión de clientes y seguimiento de averías para equipos de asistencia técnica.',
-    category: 'Backend',
-    tags: ['CRM', 'Gestión', 'Node.js'],
-    images: crmSat,
-  },
-  {
-    id: 'inventario',
-    title: 'Inventario en el móvil',
-    description:
-      'Aplicación móvil para controlar el inventario y preparar pedidos en el almacén.',
-    category: 'Mobile',
-    tags: ['Mobile', 'Gestión', 'Picking'],
-    images: pickingImage,
-  },
-  {
     id: 'conversation-ai',
     title: 'Conversation AI',
     description:
       'Graba una conversación, muestra el texto en directo y la resume en decisiones, tareas y fechas.',
     category: 'IA',
     tags: ['React', 'PWA', 'Express', 'PostgreSQL', 'OpenAI'],
-    images: [shot('conversation-ai-acceso', 'Pantalla de acceso')],
+    images: [
+      shot('conversation-ai-movil', 'Grabación, resumen y transcripción en el móvil'),
+      shot('conversation-ai-resumen', 'Resumen con decisiones y tareas'),
+      shot('conversation-ai-texto', 'Transcripción con el minuto de cada frase'),
+      shot('conversation-ai-grabar', 'Texto en directo mientras se graba'),
+    ],
   },
   {
     id: 'vencimientos',
@@ -231,5 +208,23 @@ export const defaultProjects: Project[] = [
     category: 'Backend',
     tags: ['Node.js', 'Mailer', 'API REST'],
     images: apiRestNode,
+  },
+  {
+    id: 'crm-sat',
+    title: 'CRM para asistencia técnica',
+    description:
+      'Gestión de clientes y seguimiento de averías para equipos de asistencia técnica. Hecho para una empresa: la imagen es una ilustración.',
+    category: 'Backend',
+    tags: ['CRM', 'Gestión', 'Node.js'],
+    images: [shot('crm-ilustracion', 'Ilustración de un tablero de averías')],
+  },
+  {
+    id: 'inventario',
+    title: 'Inventario en el móvil',
+    description:
+      'Aplicación móvil para controlar el inventario y preparar pedidos en el almacén. Hecha para una empresa: la imagen es una ilustración.',
+    category: 'Mobile',
+    tags: ['Mobile', 'Gestión', 'Picking'],
+    images: [shot('inventario-ilustracion', 'Ilustración de un pedido que se prepara con el móvil')],
   },
 ]

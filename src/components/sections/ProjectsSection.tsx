@@ -7,22 +7,25 @@ import { ProjectCard } from '#/components/sections/ProjectCard'
 import { FeaturedProject } from '#/components/sections/FeaturedProject'
 import { SectionHeading } from '#/components/sections/SectionHeading'
 import {
-  defaultProjects,
   projectFilters,
   type Project,
   type ProjectCategory,
   type ProjectFilter,
 } from '#/data/projects'
+import { useLocale, useT } from '#/i18n'
+import { getProjects } from '#/i18n/content'
 
 /** Cuántos se ven de entrada; en el móvil menos, para no alargar la página. */
 const PAGE_SIZE = 6
 const PAGE_SIZE_MOBILE = 3
 
-const featured = defaultProjects.filter((project) => project.highlights)
-const others = defaultProjects.filter((project) => !project.highlights)
 const filters = Object.keys(projectFilters) as ProjectFilter[]
 
 export function ProjectsSection() {
+  const t = useT().projects
+  const projects = getProjects(useLocale())
+  const featured = projects.filter((project) => project.highlights)
+  const others = projects.filter((project) => !project.highlights)
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('Todos')
   const [showAll, setShowAll] = useState(false)
 
@@ -30,7 +33,7 @@ export function ProjectsSection() {
   useEffect(() => {
     const revealTarget = () => {
       const id = window.location.hash.slice(1)
-      if (!others.some((project) => id === `proyecto-${project.id}`)) return
+      if (!id.startsWith('proyecto-')) return
       if (document.getElementById(id)?.offsetParent) return
       setActiveFilter('Todos')
       setShowAll(true)
@@ -59,9 +62,7 @@ export function ProjectsSection() {
       className="scroll-mt-16 border-t border-border/40 bg-background px-4 py-20 sm:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading title="Proyectos">
-          Productos propios y webs para clientes. Varios están en línea: ábrelos y pruébalos.
-        </SectionHeading>
+        <SectionHeading title={t.title}>{t.text}</SectionHeading>
 
         <div className="space-y-20 lg:space-y-28">
           {featured.map((project, index) => (
@@ -75,8 +76,8 @@ export function ProjectsSection() {
         </div>
 
         <Reveal className="mb-8 mt-24 flex flex-wrap items-center justify-between gap-4">
-          <h3 className="text-2xl font-bold tracking-tight text-foreground">Más proyectos</h3>
-          <div role="group" aria-label="Filtrar proyectos" className="flex flex-wrap gap-2">
+          <h3 className="text-2xl font-bold tracking-tight text-foreground">{t.more}</h3>
+          <div role="group" aria-label={t.filter} className="flex flex-wrap gap-2">
             {filters.map((filter) => (
               <Button
                 key={filter}
@@ -89,7 +90,7 @@ export function ProjectsSection() {
                     : 'border-border font-semibold text-muted hover:text-foreground'
                 }
               >
-                {filter}
+                {t.filters[filter]}
               </Button>
             ))}
           </div>
@@ -134,7 +135,7 @@ export function ProjectsSection() {
               className="border-border px-8 font-semibold text-foreground hover:bg-surface-secondary/40"
               onPress={() => setShowAll(true)}
             >
-              Ver todos los proyectos
+              {t.showAll}
             </Button>
           </Reveal>
         )}
@@ -158,7 +159,7 @@ export function ProjectsSection() {
 
                 <Modal.Header className="border-b border-border/40 pb-4">
                   <Modal.Heading className="text-xl font-bold text-foreground">
-                    {selectedProjectForModal?.title || "Galería del Proyecto"}
+                    {selectedProjectForModal?.title || t.gallery}
                   </Modal.Heading>
                 </Modal.Header>
 
@@ -194,7 +195,7 @@ export function ProjectsSection() {
                     className="font-semibold text-foreground hover:bg-surface-secondary"
                     onPress={() => onOpenChange(false)}
                   >
-                    Cerrar
+                    {t.close}
                   </Button>
                 </Modal.Footer>
 

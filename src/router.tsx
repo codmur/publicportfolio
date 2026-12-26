@@ -8,13 +8,21 @@ import {
 
 export function getRouter() {
   const context = getContext()
+  let navigated = false
 
   const router = createTanStackRouter({
     routeTree,
     context,
-    scrollRestoration: true,
+    // La posición inicial la pone ya un script del HTML. Repetirla al hidratar
+    // devolvía arriba a quien ya hubiera bajado. Con ancla sí se ajusta.
+    scrollRestoration: ({ location }) =>
+      typeof document === 'undefined' || navigated || Boolean(location.hash),
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
+  })
+
+  router.subscribe('onBeforeLoad', ({ fromLocation, toLocation }) => {
+    if (fromLocation && fromLocation.href !== toLocation.href) navigated = true
   })
 
   setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient })

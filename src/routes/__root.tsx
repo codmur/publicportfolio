@@ -13,6 +13,7 @@ import CookieBanner from "../components/CookieBanner";
 import Footer from "../components/Footer";
 import TopBar from "../components/TopBar";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
+import { useLocale } from "../i18n";
 import appCss from "../styles.css?url";
 import { personJsonLd, websiteJsonLd } from "../lib/seo";
 
@@ -20,7 +21,7 @@ interface MyRouterContext {
 	queryClient: QueryClient;
 }
 
-const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;var iconPath='/logojuan.png';var fav=document.querySelector('link[rel="icon"]');if(fav){fav.href=iconPath}var fav2=document.querySelector('link[rel="shortcut icon"]');if(fav2){fav2.href=iconPath}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved}catch(e){}})();`;
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
 	// Sólo lo que aplica a TODO el sitio. Los meta de SEO por página los genera
@@ -32,12 +33,18 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			{ name: "author", content: "Juan Peñalver" },
 			{ name: "theme-color", content: "#0a0a0a" },
 			// Fallback por si una ruta no define título propio.
-			{ title: "Juan Peñalver | Desarrollador React en Murcia | Web & DevOps" },
+			{ title: "Juan Peñalver | Desarrollador React & DevOps en Murcia" },
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
-			{ rel: "icon", type: "image/png", href: "/logojuan.png" },
-			{ rel: "apple-touch-icon", href: "/logo1.png" },
+			// Iconos. El orden importa: los navegadores modernos se quedan con el
+			// SVG (escala a cualquier tamaño y se adapta al modo oscuro) y los
+			// antiguos caen en el .ico / los PNG.
+			{ rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+			{ rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+			{ rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
+			{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+			{ rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
 			{ rel: "manifest", href: "/manifest.json" },
 			// Los tipos de letra vienen de Google Fonts vía @import en styles.css.
 			// El preconnect adelanta el handshake DNS+TLS y recorta el FCP.
@@ -94,14 +101,14 @@ function AppLayout({ children }: { children: React.ReactNode }) {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="es" suppressHydrationWarning>
+		<html lang={useLocale()} suppressHydrationWarning>
 			<head>
 				{/* Meta, links y JSON-LD se inyectan desde head() — ver arriba */}
 				<HeadContent />
 				{/* Debe ir sin defer y antes del body: evita el flash de tema claro */}
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 			</head>
-			<body className="bg-background font-sans antialiased [overflow-wrap:anywhere] selection:bg-[oklch(62%_0.18_295/0.2)]">
+			<body className="bg-background font-sans antialiased [overflow-wrap:anywhere] selection:bg-primary/40">
 				<AppLayout>{children}</AppLayout>
 				<CookieBanner />
 

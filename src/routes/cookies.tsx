@@ -15,7 +15,7 @@ export const Route = createFileRoute("/cookies")({
 		seo({
 			title: "Política de Cookies · Juan Peñalver",
 			description:
-				"Información técnica sobre el uso de cookies propias y de terceros, incluyendo analíticas de sesión en el portfolio.",
+				"Qué cookies usa este portfolio, para qué sirven y cómo revocar tu consentimiento en cualquier momento. Analítica sin datos personales.",
 			canonicalPath: "/cookies",
 		}),
 	component: CookiesPage,
@@ -168,8 +168,8 @@ function CookiesPage() {
 								isDisabled={resetStatus}
 								className="gap-2 font-semibold text-white"
 								style={{
-									backgroundColor: "oklch(78.00% 0.1600 225.00)",
-									color: "oklch(15% 0.0300 225.00)"
+									backgroundColor: "var(--accent)",
+									color: "var(--accent-foreground)"
 								}}
 							>
 								<RefreshCw

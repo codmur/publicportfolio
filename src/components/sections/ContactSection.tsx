@@ -1,5 +1,6 @@
 import { Linkedin, Mail, Phone } from 'lucide-react'
 import { Reveal } from '#/components/motion/Reveal'
+import { useT } from '#/i18n'
 import { ContactForm } from './ContactForm'
 
 /**
@@ -8,20 +9,22 @@ import { ContactForm } from './ContactForm'
 const SHOW_CONTACT_FORM = false
 
 const EMAIL = 'juan.penalver@outlook.com'
-const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent('Hola, Juan: tengo un proyecto')}`
 
 export function ContactSection() {
+  const t = useT().contact
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}`
+
   return (
     <section id="contacto" className="scroll-mt-16 border-t border-border/40 px-4 py-20 sm:px-8 lg:py-28">
       <Reveal
         from="zoom"
-        className="mx-auto max-w-4xl rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-indigo-500/10 px-6 py-14 text-center sm:px-12"
+        className="mx-auto max-w-4xl rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-brand/10 px-6 py-14 text-center sm:px-12"
       >
         <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Cuéntame qué necesitas
+          {t.title}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-          Con tres líneas basta: qué quieres hacer, para quién y para cuándo. Lo leo y te contesto yo.
+          {t.text}
         </p>
 
         <a
@@ -29,7 +32,7 @@ export function ContactSection() {
           className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 text-base font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <Mail aria-hidden className="h-5 w-5" />
-          Escríbeme un correo
+          {t.button}
         </a>
         <p className="mt-3 select-all text-base text-muted">{EMAIL}</p>
 

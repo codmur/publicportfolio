@@ -1,5 +1,5 @@
 /**
- * SEO utilities — juanpenalver.com
+ * SEO utilities — juanpenalver.es
  *
  * `seo()` devuelve el objeto `head()` COMPLETO de TanStack Start
  * (`meta` + `links` + `scripts`), no sólo el array de meta.
@@ -12,20 +12,39 @@
  * en `scripts`. Meterlos en `meta` genera etiquetas inválidas que Google ignora.
  */
 
+import { localeOf, pagePairs } from '#/i18n'
+
 /** Dominio de producción. Único sitio donde se define. */
-export const SITE_URL = 'https://juanpenalver.com'
+export const SITE_URL = 'https://juanpenalver.es'
 export const SITE_NAME = 'Juan Peñalver'
-export const DEFAULT_LOCALE = 'es_ES'
+const OG_LOCALES = { es: 'es_ES', en: 'en_GB' }
 
 /**
- * Imagen por defecto para Open Graph / Twitter.
- * TODO: sustituir por un /og-image.png de 1200x630 (ver MEJORAS.md).
+ * Usuario de X/Twitter (sin la @) para `twitter:site` y `twitter:creator`.
+ *
+ * Vacío a propósito: hoy no hay cuenta de X. Es preferible omitir las etiquetas
+ * a apuntar a un handle inexistente, porque X lo valida al generar la tarjeta y
+ * la descarta entera. La tarjeta grande funciona igual sin ellas; sólo se
+ * pierde la atribución. Rellena esta constante y aparecerán solas.
+ */
+export const SITE_TWITTER = ''
+
+/**
+ * Imagen por defecto para Open Graph / Twitter: 1200×630, la proporción que
+ * esperan WhatsApp, LinkedIn y X para la tarjeta grande (`summary_large_image`).
+ * Se genera a mano; ver `scripts` en MEJORAS.md.
  */
 const DEFAULT_OG_IMAGE = {
-  url: `${SITE_URL}/logo1.png`,
-  width: '500',
-  height: '500',
+  url: `${SITE_URL}/og-image.png`,
+  width: '1200',
+  height: '630',
+  type: 'image/png',
+  alt: 'Juan Peñalver, desarrollador React y DevOps en Murcia',
 }
+
+/** Longitudes que respetan el recorte de Google y las redes sociales. */
+const MAX_TITLE = 60
+const MAX_DESCRIPTION = 160
 
 export const GEO_KEYWORDS =
   'Murcia, Región de Murcia, Costa Cálida, San Javier, zona de costa, levante español, España, Spain, remoto'
@@ -36,7 +55,7 @@ export const SKILL_KEYWORDS =
 export interface SeoOptions {
   /** Page <title> — mantener por debajo de 60 caracteres */
   title: string
-  /** Meta description — mantener entre 140 y 160 caracteres */
+  /** Meta description — mantener entre 110 y 160 caracteres */
   description?: string
   /** Keywords separadas por comas (Google las ignora; útiles para otros buscadores) */
   keywords?: string
@@ -52,6 +71,17 @@ export interface SeoOptions {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
 }
 
+/** La misma página en cada idioma, para que el buscador muestre la que toca. */
+function alternates(path: string) {
+  const pair = pagePairs.find((p) => p.es === path || p.en === path)
+  if (!pair) return []
+  return [
+    { rel: 'alternate', hrefLang: 'es', href: SITE_URL + pair.es },
+    { rel: 'alternate', hrefLang: 'en', href: SITE_URL + pair.en },
+    { rel: 'alternate', hrefLang: 'x-default', href: SITE_URL + pair.en },
+  ]
+}
+
 export function seo({
   title,
   description,
@@ -65,6 +95,22 @@ export function seo({
   const canonical = `${SITE_URL}${canonicalPath}`
   const ogImage = image ?? DEFAULT_OG_IMAGE.url
   const isDefaultImage = ogImage === DEFAULT_OG_IMAGE.url
+  // El alt describe la IMAGEN, no la página: repetir el título aquí no
+  // aporta nada a quien la escucha con lector de pantalla.
+  const imageAlt = isDefaultImage ? DEFAULT_OG_IMAGE.alt : `${SITE_NAME} — ${title}`
+
+  // Sólo en desarrollo: avisa antes de que un título largo se recorte en el
+  // buscador o en la tarjeta social. No cuesta nada en producción.
+  if (import.meta.env.DEV) {
+    if (title.length > MAX_TITLE) {
+      console.warn(`[seo] title de ${title.length} caracteres (máx. ${MAX_TITLE}): "${title}"`)
+    }
+    if (description && description.length > MAX_DESCRIPTION) {
+      console.warn(
+        `[seo] description de ${description.length} caracteres (máx. ${MAX_DESCRIPTION}) en "${canonicalPath}"`,
+      )
+    }
+  }
 
   const meta: Array<Record<string, string>> = [
     { title },
@@ -82,24 +128,35 @@ export function seo({
     // ── Open Graph ──────────────────────────────────────────────────────────
     { property: 'og:type', content: type },
     { property: 'og:site_name', content: SITE_NAME },
-    { property: 'og:locale', content: DEFAULT_LOCALE },
+    { property: 'og:locale', content: OG_LOCALES[localeOf(canonicalPath)] },
     { property: 'og:url', content: canonical },
     { property: 'og:title', content: title },
     ...(description ? [{ property: 'og:description', content: description }] : []),
     { property: 'og:image', content: ogImage },
+    // Facebook/LinkedIn usan `og:image:secure_url` cuando existe; el sitio es
+    // HTTPS-only, así que apunta a la misma URL.
+    { property: 'og:image:secure_url', content: ogImage },
     ...(isDefaultImage
       ? [
           { property: 'og:image:width', content: DEFAULT_OG_IMAGE.width },
           { property: 'og:image:height', content: DEFAULT_OG_IMAGE.height },
+          { property: 'og:image:type', content: DEFAULT_OG_IMAGE.type },
         ]
       : []),
-    { property: 'og:image:alt', content: `${SITE_NAME} — ${title}` },
+    { property: 'og:image:alt', content: imageAlt },
 
     // ── Twitter / X ─────────────────────────────────────────────────────────
     { name: 'twitter:card', content: 'summary_large_image' },
+    ...(SITE_TWITTER
+      ? [
+          { name: 'twitter:site', content: `@${SITE_TWITTER}` },
+          { name: 'twitter:creator', content: `@${SITE_TWITTER}` },
+        ]
+      : []),
     { name: 'twitter:title', content: title },
     ...(description ? [{ name: 'twitter:description', content: description }] : []),
     { name: 'twitter:image', content: ogImage },
+    { name: 'twitter:image:alt', content: imageAlt },
 
     // ── Geo (SEO local) ─────────────────────────────────────────────────────
     { name: 'geo.region', content: 'ES-MC' },
@@ -110,6 +167,7 @@ export function seo({
 
   const links: Array<Record<string, string>> = [
     { rel: 'canonical', href: canonical },
+    ...alternates(canonicalPath),
   ]
 
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
@@ -167,7 +225,7 @@ export const websiteJsonLd = {
   '@id': `${SITE_URL}/#website`,
   url: SITE_URL,
   name: SITE_NAME,
-  inLanguage: 'es-ES',
+  inLanguage: ['es', 'en'],
   publisher: { '@id': `${SITE_URL}/#juan-penalver` },
 }
 

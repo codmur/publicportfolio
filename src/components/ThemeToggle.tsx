@@ -1,6 +1,7 @@
 import { Button } from '@heroui/react'
 import { MoonIcon, SunIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useT } from '#/i18n'
 
 type ThemeMode = 'light' | 'dark' | 'auto'
 
@@ -31,17 +32,12 @@ function applyThemeMode(mode: ThemeMode) {
   }
 
   document.documentElement.style.colorScheme = resolved
-
-  if (typeof document !== 'undefined') {
-    const favicon = document.querySelector('link[rel="icon"]') as HTMLLinkElement
-    const shortcutFavicon = document.querySelector('link[rel="shortcut icon"]') as HTMLLinkElement
-    const iconPath = '/logojuan.png'
-    if (favicon) favicon.href = iconPath
-    if (shortcutFavicon) shortcutFavicon.href = iconPath
-  }
+  // El favicon no depende del tema: `/favicon.svg` ya se adapta solo con
+  // `prefers-color-scheme`. Reescribir el href aquí sólo pisaba el icono real.
 }
 
 export default function ThemeToggle() {
+  const t = useT().nav
   const [mode, setMode] = useState<ThemeMode>('auto')
 
   useEffect(() => {
@@ -72,10 +68,7 @@ export default function ThemeToggle() {
     window.localStorage.setItem('theme', nextMode)
   }
 
-  const label =
-    mode === 'auto'
-      ? 'Theme mode: auto (system). Click to switch to light mode.'
-      : `Theme mode: ${mode}. Click to switch mode.`
+  const label = { auto: t.themeAuto, light: t.themeLight, dark: t.themeDark }[mode]
 
   return (
     <Button

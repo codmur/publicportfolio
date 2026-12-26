@@ -12,11 +12,14 @@ import {
 	FileText,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { Wordmark } from "./Wordmark";
+import { cleanPath, localePath, useLocale, useT } from "#/i18n";
 
 // ── Active state hook ────────────────────────────────────────────────────────
 function useActive() {
 	const routerState = useRouterState();
-	const p = routerState.location.pathname;
+	const p = cleanPath(routerState.location.pathname);
 	const hash = routerState.location.hash;
 	return (to: string, exact?: boolean, searchHash?: string) => {
 		if (searchHash) {
@@ -28,6 +31,9 @@ function useActive() {
 
 // ── Shared inner content (re-used in desktop Sidebar + mobile Sheet) ─────────
 export function SidebarInner() {
+	const t = useT().nav;
+	const locale = useLocale();
+	const home = localePath(locale, "/");
 	const isActive = useActive();
 	const hash = useRouterState({ select: (state) => state.location.hash });
 	const { isOpen } = useSidebar();
@@ -38,14 +44,10 @@ export function SidebarInner() {
 			<Sidebar.Header>
 				<div className="flex w-full items-center justify-center py-4">
 					<Link
-						to="/"
+						to={home as "/"}
 						className="group flex w-full items-center justify-center no-underline outline-none"
 					>
-						<img
-							src="/logojuan.png"
-							alt="Juan Peñalver Logo"
-							className={`object-contain transition-all duration-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.1)] group-hover:scale-105 group-hover:drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)] ${isOpen ? "h-16 w-auto max-w-full" : "h-8 w-auto max-w-[32px]"}`}
-						/>
+						<Wordmark compact={!isOpen} />
 					</Link>
 				</div>
 			</Sidebar.Header>
@@ -53,104 +55,104 @@ export function SidebarInner() {
 			{/* ── Nav ──────────────────────────────────────────────────── */}
 			<Sidebar.Content>
 				<Sidebar.Group>
-					<Sidebar.Menu aria-label="Navegación principal">
+					<Sidebar.Menu aria-label={t.label}>
 						{/* Inicio */}
 						<Sidebar.MenuItem
 							id="inicio"
-							textValue="Inicio"
-							href="/"
-							isCurrent={isActive("/", true) && !hash}
-							tooltip="Inicio"
+							textValue={t.home}
+							href={home}
+							isCurrent={isActive(home, true) && !hash}
+							tooltip={t.home}
 						>
 							<Sidebar.MenuIcon>
 								<Home className="size-4" />
 							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Inicio</Sidebar.MenuLabel>
+							<Sidebar.MenuLabel>{t.home}</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
 						{/* Proyectos */}
 						<Sidebar.MenuItem
 							id="proyectos"
-							textValue="Proyectos"
-							href="/#proyectos"
-							isCurrent={isActive("/", false, "proyectos")}
-							tooltip="Proyectos"
+							textValue={t.projects}
+							href={`${home}#proyectos`}
+							isCurrent={isActive(home, false, "proyectos")}
+							tooltip={t.projects}
 						>
 							<Sidebar.MenuIcon>
 								<FolderGit2 className="size-4" />
 							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Proyectos</Sidebar.MenuLabel>
+							<Sidebar.MenuLabel>{t.projects}</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
 						{/* Servicios */}
 						<Sidebar.MenuItem
 							id="servicios"
-							textValue="Servicios"
-							href="/#servicios"
-							isCurrent={isActive("/", false, "servicios")}
-							tooltip="Servicios"
+							textValue={t.services}
+							href={`${home}#servicios`}
+							isCurrent={isActive(home, false, "servicios")}
+							tooltip={t.services}
 						>
 							<Sidebar.MenuIcon>
 								<Sparkles className="size-4" />
 							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Servicios</Sidebar.MenuLabel>
+							<Sidebar.MenuLabel>{t.services}</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
-						{/* Trayectoria */}
+						{/* Sobre mí */}
 						<Sidebar.MenuItem
 							id="sobre-mi"
-							textValue="Trayectoria"
-							href="/#timeline"
-							isCurrent={isActive("/", false, "timeline")}
-							tooltip="Trayectoria"
+							textValue={t.about}
+							href={`${home}#sobre-mi`}
+							isCurrent={isActive(home, false, "sobre-mi")}
+							tooltip={t.about}
 						>
 							<Sidebar.MenuIcon>
 								<User className="size-4" />
 							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Trayectoria</Sidebar.MenuLabel>
+							<Sidebar.MenuLabel>{t.about}</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
 						{/* Tecnologías */}
 						<Sidebar.MenuItem
 							id="tecnologias"
-							textValue="Tecnologías"
-							href="/#tecnologias"
-							isCurrent={isActive("/", false, "tecnologias")}
-							tooltip="Tecnologías"
+							textValue={t.technologies}
+							href={`${home}#tecnologias`}
+							isCurrent={isActive(home, false, "tecnologias")}
+							tooltip={t.technologies}
 						>
 							<Sidebar.MenuIcon>
 								<Cpu className="size-4" />
 							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Tecnologías</Sidebar.MenuLabel>
+							<Sidebar.MenuLabel>{t.technologies}</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
 						{/* Contacto */}
 						<Sidebar.MenuItem
 							id="contacto"
-							textValue="Contacto"
-							href="/#contacto"
-							isCurrent={isActive("/", false, "contacto")}
-							tooltip="Contacto"
+							textValue={t.contact}
+							href={`${home}#contacto`}
+							isCurrent={isActive(home, false, "contacto")}
+							tooltip={t.contact}
 						>
 							<Sidebar.MenuIcon>
 								<Mail className="size-4" />
 							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Contacto</Sidebar.MenuLabel>
+							<Sidebar.MenuLabel>{t.contact}</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
 						{/* Recursos */}
 						<Sidebar.MenuItem
 							id="recursos"
-							textValue="Recursos"
+							textValue={t.resources}
 							href="https://freesets.dev/"
 							target="_blank"
 							rel="noopener noreferrer"
-							tooltip="Recursos"
+							tooltip={t.resources}
 						>
 							<Sidebar.MenuIcon>
 								<CodeXml className="size-4" />
 							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Recursos</Sidebar.MenuLabel>
+							<Sidebar.MenuLabel>{t.resources}</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 					</Sidebar.Menu>
 				</Sidebar.Group>
@@ -158,9 +160,13 @@ export function SidebarInner() {
 
 			{/* ── Footer: ThemeToggle + Socials ────────────────────────── */}
 			<Sidebar.Footer>
-				<Sidebar.Menu aria-label="Acciones del footer">
-					<Sidebar.MenuItem id="footer-actions" textValue="Acciones">
+				<Sidebar.Menu aria-label={t.actions}>
+					<Sidebar.MenuItem id="footer-actions" textValue={t.actions}>
 						<div className="flex flex-col gap-3.5 w-full">
+							<div className="flex items-center gap-2">
+								<LanguageSwitch />
+								<ThemeToggle />
+							</div>
 							<div className="flex items-center gap-2">
 								<a
 									href="/CV-JuanPS.pdf"
@@ -174,13 +180,12 @@ export function SidebarInner() {
 										className="gap-1.5 font-medium border-border hover:bg-surface-secondary/40"
 									>
 										<FileText className="size-4" />
-										Descargar CV
+										{t.cv}
 									</Button>
 								</a>
-								<ThemeToggle />
 							</div>
 							<a
-								href="/#contacto"
+								href={`${home}#contacto`}
 								className="w-full no-underline"
 							>
 								<Button
@@ -188,12 +193,12 @@ export function SidebarInner() {
 									fullWidth
 									className="gap-1.5 font-semibold text-white"
 									style={{
-										backgroundColor: "oklch(78.00% 0.1600 225.00)",
-										color: "oklch(15% 0.0300 225.00)"
+										backgroundColor: "var(--accent)",
+										color: "var(--accent-foreground)"
 									}}
 								>
 									<Mail className="size-3.5" />
-									Escríbeme
+									{t.write}
 								</Button>
 							</a>
 						</div>
