@@ -146,7 +146,9 @@ export const personJsonLd = {
     'A3ERP',
     'SQL Server',
     'n8n',
+    'Web3',
   ],
+  worksFor: { '@type': 'Organization', name: 'Trustyfy' },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'San Javier',

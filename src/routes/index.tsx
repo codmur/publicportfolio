@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { MotionConfig } from 'motion/react'
 import { createFileRoute } from '@tanstack/react-router'
 import { seo, GEO_KEYWORDS, SKILL_KEYWORDS, faqJsonLd } from '#/lib/seo'
 import { faqs } from '#/data/faqs'
@@ -9,6 +9,8 @@ import { MethodologySection } from '#/components/sections/MethodologySection'
 import { ProjectsSection } from '#/components/sections/ProjectsSection'
 import { FAQSection } from '#/components/sections/FAQSection'
 import { ContactSection } from '#/components/sections/ContactSection'
+import { ServicesSection } from '#/components/sections/ServicesSection'
+import { ScrollProgress } from '#/components/motion/ScrollProgress'
 
 export const Route = createFileRoute('/')({
   head: () =>
@@ -26,25 +28,23 @@ export const Route = createFileRoute('/')({
 })
 
 function PortfolioPage() {
-  useEffect(() => {
-    import('aos').then((AOS) => {
-      AOS.default.init({
-        duration: 800,
-        once: true,
-        easing: 'ease-out-cubic',
-      })
-    })
-  }, [])
-
   return (
-    <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <HeroSection />
-      <TechnologiesSection />
-      <ProjectsSection />
-      <Timeline />
-      <MethodologySection />
-      <FAQSection />
-      <ContactSection />
-    </main>
+    // `user`: sin desplazamientos si el sistema pide menos movimiento.
+    <MotionConfig reducedMotion="user">
+      <noscript>
+        <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
+      </noscript>
+      <ScrollProgress />
+      <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
+        <HeroSection />
+        <ProjectsSection />
+        <ServicesSection />
+        <MethodologySection />
+        <Timeline />
+        <TechnologiesSection />
+        <FAQSection />
+        <ContactSection />
+      </main>
+    </MotionConfig>
   )
 }

@@ -94,7 +94,7 @@ function AboutPage() {
 							</p>
 
 							<p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-								Con una sólida formación en desarrollo web, me enfoco en solucionar necesidades comerciales reales. He diseñado integraciones críticas de datos entre portales de clientes y A3ERP, administrado servidores SQL empresariales y configurado flujos de integración continua para optimizar el ciclo del código.
+								Con una sólida formación en desarrollo web, me enfoco en solucionar necesidades comerciales reales. He diseñado integraciones críticas de datos entre portales de clientes y A3ERP, administrado servidores SQL empresariales y configurado flujos de integración continua para optimizar el ciclo del código. Actualmente trabajo en Trustyfy, donde desarrollo la interfaz de una wallet y su conexión con blockchain.
 							</p>
 
 							<div className="mt-8 flex flex-wrap gap-3">
@@ -111,7 +111,7 @@ function AboutPage() {
 										<ArrowRight className="h-4 w-4" />
 									</Button>
 								</a>
-								<a href="https://github.com" target="_blank" rel="noreferrer">
+								<a href="https://github.com/codmur" target="_blank" rel="noreferrer">
 									<Button
 										size="lg"
 										variant="outline"
@@ -147,7 +147,7 @@ function AboutPage() {
 										Juan Peñalver
 									</h2>
 									<p className="mt-1 text-sm text-muted">
-										React · Node.js · SQL Server · n8n · DevOps
+										React · Web3 · Node.js · SQL Server · n8n · DevOps
 									</p>
 
 									<div className="mt-5 flex flex-col gap-3">
@@ -229,7 +229,7 @@ function AboutPage() {
 										<ArrowRight className="h-4 w-4" />
 									</Button>
 								</a>
-								<a href="https://github.com" target="_blank" rel="noreferrer">
+								<a href="https://github.com/codmur" target="_blank" rel="noreferrer">
 									<Button
 										size="lg"
 										variant="outline"

@@ -32,7 +32,7 @@ claro/oscuro y contenido en español.
 | Estilos | Tailwind CSS v4 (config CSS-first en `src/styles.css`) |
 | Iconos | `lucide-react` |
 | Datos | TanStack Query 5 + `@tanstack/react-router-ssr-query` |
-| Animaciones | AOS (scroll) + keyframes propios en `styles.css` |
+| Animaciones | [Motion](https://motion.dev) (`src/components/motion/`) + keyframes propios en `styles.css` |
 | Build | Vite 8 + Nitro 3 |
 | Tests | Vitest 4 + Testing Library + jsdom |
 | Lenguaje | TypeScript 6, alias `#/*` → `./src/*` |
@@ -80,17 +80,20 @@ src/
 │   ├── ThemeToggle.tsx         Conmutador claro / oscuro / auto
 │   ├── CookieBanner.tsx        Aviso de cookies (persiste en localStorage)
 │   ├── Timeline.tsx            Trayectoria profesional
+│   ├── hero/                   Foto y escena 3D de la portada (Three.js)
+│   ├── motion/                 Animaciones reutilizables (Reveal, RotatingText…)
 │   └── sections/               Bloques de la landing, en orden de aparición
 │       ├── HeroSection.tsx
 │       ├── TechnologiesSection.tsx
 │       ├── ProjectsSection.tsx
+│       ├── ProjectCard.tsx
 │       ├── MethodologySection.tsx
 │       ├── FAQSection.tsx
 │       ├── ContactSection.tsx
 │       └── ContactForm.tsx     Desactivado: aún sin backend (ver abajo)
 │
 ├── data/                       Contenido separado de la presentación
-│   ├── projects.ts             Proyectos + capturas (Cloudinary)
+│   ├── projects.ts             Proyectos + capturas (`public/projects` y Cloudinary)
 │   ├── technologies.ts         Stack mostrado en la grid de competencias
 │   └── faqs.ts                 FAQ — alimenta la sección Y el JSON-LD
 │
@@ -176,8 +179,16 @@ PDF del CV, que no son URLs indexables), están en el array `pages` de
 | Datos de contacto o el schema `Person` | `src/lib/seo.ts` |
 | Colores del tema | `src/styles.css` (bloques `:root` y `.dark`) |
 
-Las capturas de los proyectos se sirven desde **Cloudinary**; el CV
-(`public/CV-JuanPS.pdf`) y los logos son locales.
+Las capturas nuevas van en `public/projects` (WebP de 1280×800) y se declaran con
+`shot()`; las antiguas siguen en **Cloudinary**. El CV (`public/CV-JuanPS.pdf`) y
+los logos son locales. Un proyecto sin `liveUrl` no muestra enlace a la web.
+
+### Animaciones
+
+Para que algo aparezca al hacer scroll, envuélvelo en `<Reveal>`. Todas respetan
+«reducir movimiento»: las de Motion por el `MotionConfig` de la home y las de CSS
+por la regla `prefers-reduced-motion` de `styles.css`. Si animas la opacidad
+desde cero con Motion, añade `data-reveal` para que se vea sin JavaScript.
 
 ## Temas claro/oscuro
 
