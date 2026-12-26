@@ -1,4 +1,17 @@
-export const technologies = [
+const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons'
+const AI_ICONS = 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1/icons'
+
+export interface Technology {
+  name: string
+  category: string
+  level: string
+  desc: string
+  icons: string[]
+  /** Logos negros: se invierten en el tema oscuro. */
+  mono?: boolean
+}
+
+export const technologies: Technology[] = [
   { 
     name: 'React / TypeScript', 
     category: 'Frontend', 
@@ -42,11 +55,48 @@ export const technologies = [
     icons: ['/tech/ethereum.svg']
   },
   {
-    name: 'IA & Python',
+    name: 'Dokploy',
+    category: 'DevOps',
+    level: 'En uso',
+    desc: 'Despliegue de mis productos y webs en servidor propio: contenedores, dominios, bases de datos y registros desde un solo panel.',
+    icons: ['/tech/dokploy.svg'],
+    mono: true
+  },
+  {
+    name: 'nginx',
+    category: 'DevOps',
+    level: 'En uso',
+    desc: 'Servidor de las webs estáticas dentro de cada contenedor: rutas, caché y cabeceras de seguridad.',
+    icons: [`${DEVICON}/nginx/nginx-original.svg`]
+  },
+  {
+    name: 'Claude API',
     category: 'IA',
-    level: 'Herramienta',
-    desc: 'Integración de Claude, OpenAI y fal.ai en productos propios: RAG con búsqueda híbrida, resúmenes estructurados y generación de imagen.',
-    icons: ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg']
+    level: 'En uso',
+    desc: 'Asistentes que responden con la documentación del cliente: RAG con búsqueda híbrida, streaming y fuentes citadas.',
+    icons: [`${AI_ICONS}/claude-color.svg`]
+  },
+  {
+    name: 'Claude Code & MCP',
+    category: 'IA',
+    level: 'En uso',
+    desc: 'Desarrollo asistido por agentes, con skills propias y servidores MCP conectados a mis herramientas y despliegues.',
+    icons: [`${AI_ICONS}/claudecode-color.svg`]
+  },
+  {
+    name: 'OpenAI',
+    category: 'IA',
+    level: 'En uso',
+    desc: 'Resúmenes estructurados de conversaciones: decisiones, tareas, fechas y dudas a partir del texto transcrito.',
+    icons: [`${AI_ICONS}/openai.svg`],
+    mono: true
+  },
+  {
+    name: 'fal.ai & Python',
+    category: 'IA',
+    level: 'En uso',
+    desc: 'Generación y edición de imágenes con IA, con validación automática del resultado mediante Python y OpenCV.',
+    icons: [`${AI_ICONS}/fal-color.svg`, `${DEVICON}/python/python-original.svg`]
   },
   { 
     name: 'n8n', 

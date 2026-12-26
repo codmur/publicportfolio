@@ -1,31 +1,41 @@
 import { Button } from '@heroui/react'
 import { ArrowRight } from 'lucide-react'
+import { HeroPortrait } from '#/components/hero/HeroPortrait'
 import { RotatingText } from '#/components/motion/RotatingText'
-import { TiltFrame } from '#/components/motion/TiltFrame'
 
-/**
- * Logos flotantes del hero.
- * TODO: se sirven desde jsdelivr — descargarlos a /public/tech/ para eliminar
- * la conexión a un tercero en la ruta crítica. Ver MEJORAS.md
- */
-const floatingLogos = [
-  { name: 'React', icon: 'react/react-original.svg', className: '-top-6 -left-6 animate-float-delayed' },
-  { name: 'Node.js', icon: 'nodejs/nodejs-original.svg', className: 'top-1/3 -right-8 animate-float-reverse' },
-  { name: 'Docker', icon: 'docker/docker-original.svg', className: '-bottom-6 left-12 animate-float' },
+const stack = [
+  { area: 'Frontend', tools: 'React · TypeScript · Tailwind CSS' },
+  { area: 'IA', tools: 'Claude · OpenAI · fal.ai' },
+  { area: 'Backend', tools: 'Node.js · Java · SQL Server' },
+  { area: 'DevOps & Sync', tools: 'Docker · Dokploy · Azure · n8n' },
 ]
 
 export function HeroSection() {
   return (
-    <section className="relative px-4 pb-20 pt-16 sm:px-8 sm:pt-28 lg:pb-28">
-      {/* Glow meshes using new cyan/blue theme colors */}
-      <div className="pointer-events-none absolute -left-32 -top-32 h-[450px] w-[450px] rounded-full bg-[radial-gradient(circle,oklch(78.00%_0.1600_225.00/0.12),transparent_70%)]" />
-      <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,oklch(78.00%_0.1600_225.00/0.08),transparent_70%)]" />
+    <section className="relative isolate flex items-center overflow-hidden px-4 pb-20 pt-14 sm:px-8 lg:min-h-svh lg:py-16">
+      {/* Fondo: cuadrícula que se desvanece y dos luces del color de marca. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-[size:64px_64px] opacity-50 [mask-image:radial-gradient(ellipse_70%_70%_at_65%_45%,#000,transparent)]"
+      />
+      <div
+        aria-hidden
+        className="absolute -left-40 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,oklch(78%_0.16_225/0.16),transparent_70%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute -bottom-40 right-0 -z-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,oklch(60%_0.2_275/0.14),transparent_70%)]"
+      />
 
-      <div className="mx-auto max-w-6xl relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Info Column */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <h1 className="animate-rise text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
+          <div className="flex flex-col items-start text-left lg:col-span-7">
+            <p className="animate-rise mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3.5 py-1.5 text-xs font-semibold text-foreground">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
+              Programador Web3 en Trustyfy
+            </p>
+
+            <h1 className="animate-rise text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground [animation-delay:80ms] sm:text-5xl lg:text-6xl">
               Juan Peñalver{' '}
               <RotatingText
                 phrases={['Web & Integraciones', 'Interfaces Web3', 'Productos con IA', 'Automatización']}
@@ -33,93 +43,45 @@ export function HeroSection() {
               />
             </h1>
 
-            <p className="animate-rise [animation-delay:120ms] mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Frontend Software Engineer especializado en React y arquitecturas modernas. Desarrollo aplicaciones escalables, creo productos con IA, automatizo procesos e integro APIs, ERPs y CRMs para transformar necesidades de negocio en soluciones eficientes y de alto rendimiento.
+            <p className="animate-rise mt-6 max-w-xl text-base leading-relaxed text-muted [animation-delay:160ms] sm:text-lg">
+              Desarrollo aplicaciones con React y arquitecturas modernas. Creo productos con IA,
+              automatizo procesos e integro APIs, ERPs y CRMs para resolver necesidades reales de
+              negocio.
             </p>
 
-            <div className="animate-rise [animation-delay:240ms] mt-8 flex flex-wrap items-center gap-4">
+            <div className="animate-rise mt-8 flex flex-wrap items-center gap-4 [animation-delay:240ms]">
               <a href="#proyectos">
                 <Button
                   size="lg"
-                  className="gap-2 font-bold shadow-lg shadow-primary/10 transition-all hover:scale-105"
-                  style={{
-                    backgroundColor: 'oklch(78.00% 0.1600 225.00)',
-                    color: 'oklch(15% 0.0300 225.00)'
-                  }}
+                  className="gap-2 bg-primary font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-105"
                 >
                   Ver Proyectos
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </a>
               <a href="#contacto">
-                <Button size="lg" variant="outline" className="gap-2 border-border hover:bg-surface-secondary/40 font-semibold transition-all hover:scale-105">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="gap-2 border-border font-semibold transition-all hover:scale-105 hover:bg-surface-secondary/40"
+                >
                   Hablemos
                 </Button>
               </a>
             </div>
 
-            {/* Technologies quick summary */}
-            <div className="animate-rise [animation-delay:360ms] mt-8 pt-6 border-t border-border/40 w-full grid grid-cols-3 gap-4 text-xs text-muted">
-              <div>
-                <span className="block font-bold text-foreground text-sm">Frontend</span>
-                React · TypeScript · Tailwind CSS
-              </div>
-              <div>
-                <span className="block font-bold text-foreground text-sm">Backend</span>
-                Node.js · Java · SQL Server
-              </div>
-              <div>
-                <span className="block font-bold text-foreground text-sm">DevOps & Sync</span>
-                Docker · Azure DevOps · n8n
-              </div>
-            </div>
-          </div>
-
-          {/* Right Visual Column (Styled Professional Photo Avatar) */}
-          <div className="lg:col-span-5 flex justify-center items-center relative">
-            {/* Geometric decoration in background */}
-            <div className="absolute inset-0 bg-foreground/5 rounded-full blur-3xl pointer-events-none" />
-
-            {/* Image Frame Container */}
-            <TiltFrame className="relative w-72 h-72 sm:w-80 sm:h-80 group animate-rise [animation-delay:120ms]">
-              <div className="absolute inset-0 rounded-3xl bg-foreground/10 blur-2xl group-hover:bg-foreground/15 transition-all duration-500" />
-
-              {/* The Photo Frame */}
-              <div className="relative w-full h-full rounded-4xl border border-border/40 bg-background/20 backdrop-blur-sm transition-transform duration-500 hover:scale-[1.02] shadow-2xl overflow-hidden flex items-center justify-center p-2">
-                {/* Imagen LCP: se prioriza y nunca se difiere.
-                    TODO: el original es 2048x2048 (298 KB) para mostrarse a
-                    320 px — reescalar a 640px. Ver MEJORAS.md */}
-                <img
-                  src="/profile.webp"
-                  alt="Juan Peñalver, desarrollador web full stack en Murcia"
-                  width={320}
-                  height={320}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-full h-full object-cover rounded-[1.4rem]"
-                />
-                {/* Subtle overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent pointer-events-none" />
-              </div>
-
-              {/* Floating Tech Logos */}
-              {floatingLogos.map(({ name, icon, className }) => (
-                <div
-                  key={name}
-                  className={`absolute rounded-2xl bg-surface/80 border border-border/50 p-3 shadow-xl backdrop-blur-md flex items-center justify-center ${className}`}
-                >
-                  <img
-                    src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${icon}`}
-                    alt={name}
-                    width={32}
-                    height={32}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-8 h-8 drop-shadow-sm"
-                  />
+            <dl className="animate-rise mt-10 grid w-full grid-cols-2 gap-x-6 gap-y-5 border-t border-border/60 pt-6 text-xs text-muted [animation-delay:320ms] xl:grid-cols-4">
+              {stack.map(({ area, tools }) => (
+                <div key={area}>
+                  <dt className="text-sm font-bold text-foreground">{area}</dt>
+                  <dd className="mt-0.5 leading-relaxed">{tools}</dd>
                 </div>
               ))}
-            </TiltFrame>
+            </dl>
+          </div>
+
+          <div className="animate-rise [animation-delay:120ms] lg:col-span-5">
+            <HeroPortrait />
           </div>
         </div>
       </div>

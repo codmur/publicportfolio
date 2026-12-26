@@ -80,7 +80,8 @@ src/
 │   ├── ThemeToggle.tsx         Conmutador claro / oscuro / auto
 │   ├── CookieBanner.tsx        Aviso de cookies (persiste en localStorage)
 │   ├── Timeline.tsx            Trayectoria profesional
-│   ├── motion/                 Animaciones reutilizables (Reveal, TiltFrame…)
+│   ├── hero/                   Foto y escena 3D de la portada (Three.js)
+│   ├── motion/                 Animaciones reutilizables (Reveal, RotatingText…)
 │   └── sections/               Bloques de la landing, en orden de aparición
 │       ├── HeroSection.tsx
 │       ├── TechnologiesSection.tsx

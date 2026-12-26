@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Button, Card, Chip } from '@heroui/react'
 import { Reveal } from '#/components/motion/Reveal'
-import { technologies } from '#/data/technologies'
+import { technologies, type Technology } from '#/data/technologies'
 
-function TechCard({ tech, index }: { tech: typeof technologies[0], index: number }) {
+function TechCard({ tech, index }: { tech: Technology, index: number }) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -34,7 +34,7 @@ function TechCard({ tech, index }: { tech: typeof technologies[0], index: number
                 height={32}
                 loading="lazy"
                 decoding="async"
-                className="w-8 h-8 object-contain drop-shadow-sm"
+                className={`w-8 h-8 object-contain drop-shadow-sm ${tech.mono ? 'dark:invert' : ''}`}
               />
             ))}
           </div>
