@@ -66,7 +66,7 @@ export default function Footer() {
 								juan.penalver@outlook.com
 							</a>
 							<a
-								href="https://github.com"
+								href="https://github.com/codmur"
 								target="_blank"
 								rel="noreferrer"
 								className="flex items-center gap-2 text-sm text-foreground/60 no-underline transition-colors duration-150 hover:text-foreground"

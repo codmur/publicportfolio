@@ -34,6 +34,13 @@ export const technologies = [
     desc: 'Consultas optimizadas, estructuración de bases de datos relacionales e integración en ERPs.',
     icons: ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg']
   },
+  {
+    name: 'IA & Python',
+    category: 'IA',
+    level: 'Herramienta',
+    desc: 'Integración de Claude, OpenAI y fal.ai en productos propios: RAG con búsqueda híbrida, resúmenes estructurados y generación de imagen.',
+    icons: ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg']
+  },
   { 
     name: 'n8n', 
     category: 'Automatización', 

@@ -111,7 +111,7 @@ function AboutPage() {
 										<ArrowRight className="h-4 w-4" />
 									</Button>
 								</a>
-								<a href="https://github.com" target="_blank" rel="noreferrer">
+								<a href="https://github.com/codmur" target="_blank" rel="noreferrer">
 									<Button
 										size="lg"
 										variant="outline"
@@ -229,7 +229,7 @@ function AboutPage() {
 										<ArrowRight className="h-4 w-4" />
 									</Button>
 								</a>
-								<a href="https://github.com" target="_blank" rel="noreferrer">
+								<a href="https://github.com/codmur" target="_blank" rel="noreferrer">
 									<Button
 										size="lg"
 										variant="outline"
