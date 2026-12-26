@@ -28,7 +28,7 @@ export function HeroSection() {
             <h1 className="animate-rise text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Juan Peñalver{' '}
               <RotatingText
-                phrases={['Web & Integraciones', 'Productos con IA', 'Automatización']}
+                phrases={['Web & Integraciones', 'Interfaces Web3', 'Productos con IA', 'Automatización']}
                 className="bg-gradient-to-r from-primary via-primary/80 to-indigo-400 bg-clip-text text-transparent"
               />
             </h1>

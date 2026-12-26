@@ -79,7 +79,7 @@ export function TechnologiesSection() {
         <div className="flex flex-col gap-8 mt-10">
           {/* Category Filters */}
           <Reveal className="flex flex-wrap justify-center gap-2">
-            {['Todos', 'Frontend', 'Backend', 'Bases de Datos', 'DevOps', 'IA', 'Automatización', 'Colaboración'].map(cat => (
+            {['Todos', 'Frontend', 'Backend', 'Bases de Datos', 'DevOps', 'IA', 'Web3', 'Automatización', 'Colaboración'].map(cat => (
               <Button
                 key={cat}
                 size="sm"

@@ -5,7 +5,19 @@ import { Reveal } from '#/components/motion/Reveal'
 
 const experienceData = [
   {
-    date: '2024 – Actualidad',
+    date: 'Septiembre 2026 – Actualidad',
+    title: 'Programador Web3',
+    company: 'Trustyfy',
+    description: (
+      <div className="text-sm text-muted leading-relaxed mt-2 space-y-1">
+        <p>Desarrollo de la interfaz de la wallet en React y TypeScript: saldos, envíos, intercambios y tarjetas.</p>
+        <p>Conexión de la aplicación con blockchain: enlace de wallets, lectura de datos de la cadena y firma de transacciones.</p>
+      </div>
+    ),
+    active: true,
+  },
+  {
+    date: '2024 – 2026',
     title: 'Desarrollador Web (Full Stack)',
     company: 'JNC · San Javier, Murcia',
     description: (

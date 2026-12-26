@@ -35,6 +35,13 @@ export const technologies = [
     icons: ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg']
   },
   {
+    name: 'Web3',
+    category: 'Web3',
+    level: 'En uso',
+    desc: 'Interfaces de wallet y conexión de aplicaciones React con blockchain: enlace de wallets, lectura de la cadena y firma de transacciones.',
+    icons: ['/tech/ethereum.svg']
+  },
+  {
     name: 'IA & Python',
     category: 'IA',
     level: 'Herramienta',
