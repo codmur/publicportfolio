@@ -7,6 +7,7 @@ import {
 	Mail,
 	FolderGit2,
 	Cpu,
+	Sparkles,
 	User,
 	FileText,
 } from "lucide-react";
@@ -28,6 +29,7 @@ function useActive() {
 // ── Shared inner content (re-used in desktop Sidebar + mobile Sheet) ─────────
 export function SidebarInner() {
 	const isActive = useActive();
+	const hash = useRouterState({ select: (state) => state.location.hash });
 	const { isOpen } = useSidebar();
 
 	return (
@@ -57,27 +59,13 @@ export function SidebarInner() {
 							id="inicio"
 							textValue="Inicio"
 							href="/"
-							isCurrent={isActive("/", true) && !isActive("/", false, "tecnologias") && !isActive("/", false, "proyectos") && !isActive("/", false, "contacto")}
+							isCurrent={isActive("/", true) && !hash}
 							tooltip="Inicio"
 						>
 							<Sidebar.MenuIcon>
 								<Home className="size-4" />
 							</Sidebar.MenuIcon>
 							<Sidebar.MenuLabel>Inicio</Sidebar.MenuLabel>
-						</Sidebar.MenuItem>
-
-						{/* Tecnologías */}
-						<Sidebar.MenuItem
-							id="tecnologias"
-							textValue="Tecnologías"
-							href="/#tecnologias"
-							isCurrent={isActive("/", false, "tecnologias")}
-							tooltip="Tecnologías"
-						>
-							<Sidebar.MenuIcon>
-								<Cpu className="size-4" />
-							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Tecnologías</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
 						{/* Proyectos */}
@@ -94,20 +82,60 @@ export function SidebarInner() {
 							<Sidebar.MenuLabel>Proyectos</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
+						{/* Servicios */}
+						<Sidebar.MenuItem
+							id="servicios"
+							textValue="Servicios"
+							href="/#servicios"
+							isCurrent={isActive("/", false, "servicios")}
+							tooltip="Servicios"
+						>
+							<Sidebar.MenuIcon>
+								<Sparkles className="size-4" />
+							</Sidebar.MenuIcon>
+							<Sidebar.MenuLabel>Servicios</Sidebar.MenuLabel>
+						</Sidebar.MenuItem>
 
-
-						{/* Sobre Mí / Timeline */}
+						{/* Trayectoria */}
 						<Sidebar.MenuItem
 							id="sobre-mi"
-							textValue="Sobre mí / Timeline"
+							textValue="Trayectoria"
 							href="/#timeline"
 							isCurrent={isActive("/", false, "timeline")}
-							tooltip="Sobre mí / Timeline"
+							tooltip="Trayectoria"
 						>
 							<Sidebar.MenuIcon>
 								<User className="size-4" />
 							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Sobre mí</Sidebar.MenuLabel>
+							<Sidebar.MenuLabel>Trayectoria</Sidebar.MenuLabel>
+						</Sidebar.MenuItem>
+
+						{/* Tecnologías */}
+						<Sidebar.MenuItem
+							id="tecnologias"
+							textValue="Tecnologías"
+							href="/#tecnologias"
+							isCurrent={isActive("/", false, "tecnologias")}
+							tooltip="Tecnologías"
+						>
+							<Sidebar.MenuIcon>
+								<Cpu className="size-4" />
+							</Sidebar.MenuIcon>
+							<Sidebar.MenuLabel>Tecnologías</Sidebar.MenuLabel>
+						</Sidebar.MenuItem>
+
+						{/* Contacto */}
+						<Sidebar.MenuItem
+							id="contacto"
+							textValue="Contacto"
+							href="/#contacto"
+							isCurrent={isActive("/", false, "contacto")}
+							tooltip="Contacto"
+						>
+							<Sidebar.MenuIcon>
+								<Mail className="size-4" />
+							</Sidebar.MenuIcon>
+							<Sidebar.MenuLabel>Contacto</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
 						{/* Recursos */}
@@ -123,20 +151,6 @@ export function SidebarInner() {
 								<CodeXml className="size-4" />
 							</Sidebar.MenuIcon>
 							<Sidebar.MenuLabel>Recursos</Sidebar.MenuLabel>
-						</Sidebar.MenuItem>
-
-						{/* Contacto */}
-						<Sidebar.MenuItem
-							id="contacto"
-							textValue="Contacto"
-							href="/#contacto"
-							isCurrent={isActive("/", false, "contacto")}
-							tooltip="Contacto"
-						>
-							<Sidebar.MenuIcon>
-								<Mail className="size-4" />
-							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Contacto</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 					</Sidebar.Menu>
 				</Sidebar.Group>

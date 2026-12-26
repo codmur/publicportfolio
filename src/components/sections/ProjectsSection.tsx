@@ -1,16 +1,45 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button, Modal } from '@heroui/react'
 import { Carousel } from '@heroui-pro/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Reveal } from '#/components/motion/Reveal'
 import { ProjectCard } from '#/components/sections/ProjectCard'
-import { defaultProjects, projectCategories, type Project } from '#/data/projects'
+import { FeaturedProject } from '#/components/sections/FeaturedProject'
+import { SectionHeading } from '#/components/sections/SectionHeading'
+import {
+  defaultProjects,
+  projectFilters,
+  type Project,
+  type ProjectCategory,
+  type ProjectFilter,
+} from '#/data/projects'
 
-const PAGE_SIZE = 9
+/** Cuántos se ven de entrada; en el móvil menos, para no alargar la página. */
+const PAGE_SIZE = 6
+const PAGE_SIZE_MOBILE = 3
+
+const featured = defaultProjects.filter((project) => project.highlights)
+const others = defaultProjects.filter((project) => !project.highlights)
+const filters = Object.keys(projectFilters) as ProjectFilter[]
 
 export function ProjectsSection() {
-  const [activeProjCategory, setActiveProjCategory] = useState('Todos')
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>('Todos')
+  const [showAll, setShowAll] = useState(false)
+
+  // Un enlace a un proyecto oculto por el filtro o el límite lo muestra antes.
+  useEffect(() => {
+    const revealTarget = () => {
+      const id = window.location.hash.slice(1)
+      if (!others.some((project) => id === `proyecto-${project.id}`)) return
+      if (document.getElementById(id)?.offsetParent) return
+      setActiveFilter('Todos')
+      setShowAll(true)
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+    }
+    revealTarget()
+    window.addEventListener('hashchange', revealTarget)
+    return () => window.removeEventListener('hashchange', revealTarget)
+  }, [])
 
   const [selectedProjectForModal, setSelectedProjectForModal] = useState<Project | null>(null)
   const [isOpen, setIsOpen] = useState(false)
@@ -20,47 +49,50 @@ export function ProjectsSection() {
   }
   const onOpenChange = (open: boolean) => setIsOpen(open)
 
-  const handleCategoryChange = (cat: string) => {
-    setActiveProjCategory(cat)
-    setVisibleCount(PAGE_SIZE)
-  }
-
-  const filteredProjects = activeProjCategory === 'Todos'
-    ? defaultProjects
-    : defaultProjects.filter(p => p.category === activeProjCategory)
-
-  const displayedProjects = filteredProjects.slice(0, visibleCount)
+  const categories: ProjectCategory[] | null = projectFilters[activeFilter]
+  const filteredProjects = others.filter((p) => !categories || categories.includes(p.category))
+  const displayedProjects = showAll ? filteredProjects : filteredProjects.slice(0, PAGE_SIZE)
 
   return (
-    <section id="proyectos" className="px-4 py-20 sm:px-8 bg-background border-t border-border/40">
+    <section
+      id="proyectos"
+      className="scroll-mt-16 border-t border-border/40 bg-background px-4 py-20 sm:px-8 lg:py-28"
+    >
       <div className="mx-auto max-w-6xl">
-        <Reveal className="mb-12 text-left">
-          <span className="text-xs font-bold uppercase tracking-widest text-primary font-mono">Portfolio</span>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl mt-2">
-            Proyectos & Integraciones
-          </h2>
-          <p className="mt-2 text-sm text-muted">
-            Productos propios, webs para clientes e integraciones con sistemas de empresa.
-          </p>
-        </Reveal>
+        <SectionHeading title="Proyectos">
+          Productos propios y webs para clientes. Varios están en línea: ábrelos y pruébalos.
+        </SectionHeading>
 
-        {/* Project Filters */}
-        <Reveal className="flex flex-wrap gap-2 mb-8">
-          {['Todos', ...projectCategories].map(cat => (
-            <Button
-              key={cat}
-              size="sm"
-              variant={activeProjCategory === cat ? 'primary' : 'outline'}
-              aria-pressed={activeProjCategory === cat}
-              onPress={() => handleCategoryChange(cat)}
-              className={`font-semibold transition-all ${activeProjCategory === cat
-                ? 'bg-primary text-primary-foreground font-bold'
-                : 'border-border text-muted hover:text-foreground'
-                }`}
-            >
-              {cat}
-            </Button>
+        <div className="space-y-20 lg:space-y-28">
+          {featured.map((project, index) => (
+            <FeaturedProject
+              key={project.id}
+              project={project}
+              flipped={index % 2 === 1}
+              onOpenGallery={openGallery}
+            />
           ))}
+        </div>
+
+        <Reveal className="mb-8 mt-24 flex flex-wrap items-center justify-between gap-4">
+          <h3 className="text-2xl font-bold tracking-tight text-foreground">Más proyectos</h3>
+          <div role="group" aria-label="Filtrar proyectos" className="flex flex-wrap gap-2">
+            {filters.map((filter) => (
+              <Button
+                key={filter}
+                variant={activeFilter === filter ? 'primary' : 'outline'}
+                aria-pressed={activeFilter === filter}
+                onPress={() => setActiveFilter(filter)}
+                className={
+                  activeFilter === filter
+                    ? 'bg-primary font-bold text-primary-foreground'
+                    : 'border-border font-semibold text-muted hover:text-foreground'
+                }
+              >
+                {filter}
+              </Button>
+            ))}
+          </div>
         </Reveal>
 
         {/* Al filtrar, las tarjetas que siguen se recolocan y las demás se desvanecen. */}
@@ -71,7 +103,8 @@ export function ProjectsSection() {
                 key={project.id}
                 data-reveal
                 layout="position"
-                className="h-full min-w-0"
+                id={`proyecto-${project.id}`}
+                className={`h-full min-w-0 scroll-mt-24 ${!showAll && index >= PAGE_SIZE_MOBILE ? 'max-sm:hidden' : ''}`}
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{
                   opacity: 1,
@@ -91,15 +124,17 @@ export function ProjectsSection() {
           </AnimatePresence>
         </div>
 
-        {visibleCount < filteredProjects.length && (
-          <Reveal className="mt-10 flex justify-center">
+        {!showAll && filteredProjects.length > PAGE_SIZE_MOBILE && (
+          <Reveal
+            className={`mt-10 flex justify-center ${filteredProjects.length <= PAGE_SIZE ? 'sm:hidden' : ''}`}
+          >
             <Button
               variant="outline"
               size="lg"
-              className="border-border text-foreground hover:bg-surface-secondary/40 font-semibold px-8"
-              onPress={() => setVisibleCount(prev => prev + PAGE_SIZE)}
+              className="border-border px-8 font-semibold text-foreground hover:bg-surface-secondary/40"
+              onPress={() => setShowAll(true)}
             >
-              Cargar más proyectos
+              Ver todos los proyectos
             </Button>
           </Reveal>
         )}
@@ -125,7 +160,6 @@ export function ProjectsSection() {
                   <Modal.Heading className="text-xl font-bold text-foreground">
                     {selectedProjectForModal?.title || "Galería del Proyecto"}
                   </Modal.Heading>
-                  <p className="text-sm text-muted mt-1">{selectedProjectForModal?.category}</p>
                 </Modal.Header>
 
                 <Modal.Body className="p-4 sm:p-6 overflow-hidden flex flex-col items-center justify-center">
@@ -160,7 +194,7 @@ export function ProjectsSection() {
                     className="font-semibold text-foreground hover:bg-surface-secondary"
                     onPress={() => onOpenChange(false)}
                   >
-                    Cerrar Galería
+                    Cerrar
                   </Button>
                 </Modal.Footer>
 

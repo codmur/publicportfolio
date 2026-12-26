@@ -9,6 +9,7 @@ import { MethodologySection } from '#/components/sections/MethodologySection'
 import { ProjectsSection } from '#/components/sections/ProjectsSection'
 import { FAQSection } from '#/components/sections/FAQSection'
 import { ContactSection } from '#/components/sections/ContactSection'
+import { ServicesSection } from '#/components/sections/ServicesSection'
 import { ScrollProgress } from '#/components/motion/ScrollProgress'
 
 export const Route = createFileRoute('/')({
@@ -36,10 +37,11 @@ function PortfolioPage() {
       <ScrollProgress />
       <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
         <HeroSection />
-        <TechnologiesSection />
         <ProjectsSection />
-        <Timeline />
+        <ServicesSection />
         <MethodologySection />
+        <Timeline />
+        <TechnologiesSection />
         <FAQSection />
         <ContactSection />
       </main>

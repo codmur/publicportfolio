@@ -8,15 +8,15 @@
  */
 export const faqs = [
   {
-    q: '¿Tienes disponibilidad para trabajar en remoto?',
-    a: 'Sí, tengo experiencia trabajando de forma 100% remota y cuento con habilidades de comunicación síncrona y asíncrona para integrarme rápidamente en equipos.',
+    q: '¿Trabajas en remoto?',
+    a: 'Sí. He trabajado en remoto con equipos repartidos por toda España. Si prefieres vernos en persona, estoy en San Javier, Murcia.',
   },
   {
-    q: '¿Cómo manejas el control de versiones y el despliegue?',
-    a: 'Trabajo principalmente con Git, GitLab y Gitea para gestionar ramas y repositorios. Para desplegar y automatizar, utilizo contenedores Docker y configuraciones en Azure DevOps y Jenkins.',
+    q: '¿Puedes conectar la web con mi ERP?',
+    a: 'Sí. He sincronizado inventario, clientes, pedidos y facturas entre portales web y A3ERP, para que los datos estén al día en los dos sitios.',
   },
   {
-    q: '¿Qué experiencia tienes integrando ERPs?',
-    a: 'He desarrollado soluciones para la sincronización de inventario, clientes, pedidos y facturación entre portales web y A3ERP, optimizando los flujos de gestión empresarial.',
+    q: '¿Cómo se publica y se actualiza el proyecto?',
+    a: 'Uso Git para controlar los cambios y Docker para publicarlos. Las entregas se pueden automatizar con Azure DevOps o Jenkins.',
   },
 ]

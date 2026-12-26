@@ -1,5 +1,4 @@
-import { Card } from '@heroui/react'
-import { Phone, Mail, Linkedin } from 'lucide-react'
+import { Linkedin, Mail, Phone } from 'lucide-react'
 import { Reveal } from '#/components/motion/Reveal'
 import { ContactForm } from './ContactForm'
 
@@ -8,46 +7,53 @@ import { ContactForm } from './ContactForm'
  * mensaje. Poner a `true` cuando ContactForm apunte a un endpoint. */
 const SHOW_CONTACT_FORM = false
 
+const EMAIL = 'juan.penalver@outlook.com'
+const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent('Hola, Juan: tengo un proyecto')}`
+
 export function ContactSection() {
   return (
-    <section id="contacto" className="px-4 pb-20 pt-6 sm:px-8">
-      <div className="mx-auto max-w-4xl text-center">
-        <Reveal from="zoom">
-          <Card className="overflow-hidden border border-primary/20 bg-gradient-to-br from-primary/[0.04] to-indigo-500/[0.04]">
-            <Card.Content className="px-6 py-12 sm:px-12">
-              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                ¿Trabajamos juntos en tu próximo proyecto?
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-sm text-muted sm:text-base">
-                Si buscas un desarrollador web con experiencia en integraciones y automatizaciones de flujos empresariales, puedes contactarme directamente.
-              </p>
+    <section id="contacto" className="scroll-mt-16 border-t border-border/40 px-4 py-20 sm:px-8 lg:py-28">
+      <Reveal
+        from="zoom"
+        className="mx-auto max-w-4xl rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-indigo-500/10 px-6 py-14 text-center sm:px-12"
+      >
+        <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Cuéntame qué necesitas
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          Con tres líneas basta: qué quieres hacer, para quién y para cuándo. Lo leo y te contesto yo.
+        </p>
 
-              <div className="mt-8 mb-4 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm font-medium text-muted">
-                <a href="tel:+34607162915" className="flex items-center gap-2 hover:text-primary transition-colors no-underline">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
-                    <Phone className="h-4 w-4 text-primary" />
-                  </div>
-                  607 162 915
-                </a>
-                <a href="mailto:juan.penalver@outlook.com" className="flex items-center gap-2 hover:text-primary transition-colors no-underline">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
-                    <Mail className="h-4 w-4 text-primary" />
-                  </div>
-                  juan.penalver@outlook.com
-                </a>
-                <a href="https://www.linkedin.com/in/juanpenalversanchez" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors no-underline">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
-                    <Linkedin className="h-4 w-4 text-primary" />
-                  </div>
-                  LinkedIn
-                </a>
-              </div>
+        <a
+          href={mailto}
+          className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 text-base font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
+          <Mail aria-hidden className="h-5 w-5" />
+          Escríbeme un correo
+        </a>
+        <p className="mt-3 select-all text-base text-muted">{EMAIL}</p>
 
-              {SHOW_CONTACT_FORM && <ContactForm />}
-            </Card.Content>
-          </Card>
-        </Reveal>
-      </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-base font-semibold">
+          <a
+            href="tel:+34607162915"
+            className="inline-flex items-center gap-2 text-foreground underline-offset-4 hover:underline"
+          >
+            <Phone aria-hidden className="h-4 w-4 text-brand" />
+            607 162 915
+          </a>
+          <a
+            href="https://www.linkedin.com/in/juanpenalversanchez"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-foreground underline-offset-4 hover:underline"
+          >
+            <Linkedin aria-hidden className="h-4 w-4 text-brand" />
+            LinkedIn
+          </a>
+        </div>
+
+        {SHOW_CONTACT_FORM && <ContactForm />}
+      </Reveal>
     </section>
   )
 }

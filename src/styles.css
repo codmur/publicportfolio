@@ -5,6 +5,10 @@
 
 @plugin "@tailwindcss/typography";
 
+@theme inline {
+  --color-brand: var(--brand-text);
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-primary: oklch(78.00% 0.1600 225.00);
@@ -46,6 +50,11 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Como texto, el cian de marca no contrasta sobre fondo claro. */
+:root:not(.dark) .text-primary {
+  color: var(--brand-text);
 }
 
 /* Luz que sigue al ratón en las tarjetas de proyecto (ver ProjectCard). */
@@ -106,7 +115,9 @@ html {
   --field-placeholder: oklch(55.17% 0.0030 225.00);
   --focus: oklch(78.00% 0.1600 225.00);
   --foreground: oklch(21.03% 0.0015 225.00);
-  --muted: oklch(55.17% 0.0030 225.00);
+  --muted: oklch(46% 0.0100 235.00);
+  /* El color de marca, oscurecido para que se lea como texto en claro. */
+  --brand-text: oklch(49% 0.1200 238.00);
   --overlay: oklch(100.00% 0.0004 225.00);
   --overlay-foreground: oklch(21.03% 0.0015 225.00);
   --scrollbar: oklch(87.10% 0.0015 225.00);
@@ -151,7 +162,8 @@ html {
   --field-placeholder: oklch(70.50% 0.0030 225.00);
   --focus: oklch(78.00% 0.1600 225.00);
   --foreground: oklch(99.11% 0.0015 225.00);
-  --muted: oklch(70.50% 0.0030 225.00);
+  --muted: oklch(77% 0.0080 235.00);
+  --brand-text: oklch(80% 0.1400 225.00);
   --overlay: oklch(21.03% 0.0030 225.00);
   --overlay-foreground: oklch(99.11% 0.0015 225.00);
   --scrollbar: oklch(70.50% 0.0015 225.00);

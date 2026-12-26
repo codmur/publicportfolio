@@ -3,13 +3,13 @@ import { Button } from '@heroui/react'
 import { ArrowRight } from 'lucide-react'
 import { HeroBackdrop } from '#/components/hero/HeroBackdrop'
 import { HeroPortrait } from '#/components/hero/HeroPortrait'
+import { defaultProjects } from '#/data/projects'
 import { RotatingText } from '#/components/motion/RotatingText'
 
-const stack = [
-  { area: 'Frontend', tools: 'React · TypeScript · Tailwind CSS' },
-  { area: 'IA', tools: 'Claude · OpenAI · fal.ai' },
-  { area: 'Backend', tools: 'Node.js · Java · SQL Server' },
-  { area: 'DevOps & Sync', tools: 'Docker · Dokploy · Azure · n8n' },
+const facts = [
+  { value: '5 años', label: 'programando' },
+  { value: `${defaultProjects.length} proyectos`, label: 'en esta web' },
+  { value: 'Remoto', label: 'o en Murcia' },
 ]
 
 export function HeroSection() {
@@ -23,23 +23,22 @@ export function HeroSection() {
       <div className="mx-auto w-full max-w-6xl">
         <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col items-start text-left lg:col-span-7">
-            <p className="animate-rise mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3.5 py-1.5 text-xs font-semibold text-foreground">
+            <p className="animate-rise mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3.5 py-1.5 text-sm font-semibold text-foreground">
               <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
               Programador Web3 en Trustyfy
             </p>
 
             <h1 className="animate-rise text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground [animation-delay:80ms] sm:text-5xl lg:text-6xl">
-              Juan Peñalver{' '}
+              Soy Juan Peñalver. Desarrollo{' '}
               <RotatingText
-                phrases={['Web & Integraciones', 'Interfaces Web3', 'Productos con IA', 'Automatización']}
-                className="bg-gradient-to-r from-primary via-primary/80 to-indigo-400 bg-clip-text text-transparent"
+                phrases={['webs y aplicaciones', 'productos con IA', 'interfaces Web3', 'automatizaciones']}
+                className="bg-gradient-to-r from-brand to-indigo-500 bg-clip-text text-transparent dark:to-indigo-400"
               />
             </h1>
 
-            <p className="animate-rise mt-6 max-w-xl text-base leading-relaxed text-muted [animation-delay:160ms] sm:text-lg">
-              Desarrollo aplicaciones con React y arquitecturas modernas. Creo productos con IA,
-              automatizo procesos e integro APIs, ERPs y CRMs para resolver necesidades reales de
-              negocio.
+            <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-muted [animation-delay:160ms] sm:text-xl">
+              Diseño, programo y publico el producto entero, desde la primera pantalla hasta el
+              servidor.
             </p>
 
             <div className="animate-rise mt-8 flex flex-wrap items-center gap-4 [animation-delay:240ms]">
@@ -48,7 +47,7 @@ export function HeroSection() {
                   size="lg"
                   className="gap-2 bg-primary font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-105"
                 >
-                  Ver Proyectos
+                  Ver proyectos
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </a>
@@ -58,16 +57,16 @@ export function HeroSection() {
                   variant="outline"
                   className="gap-2 border-border font-semibold transition-all hover:scale-105 hover:bg-surface-secondary/40"
                 >
-                  Hablemos
+                  Escríbeme
                 </Button>
               </a>
             </div>
 
-            <dl className="animate-rise mt-10 grid w-full grid-cols-2 gap-x-6 gap-y-5 border-t border-border/60 pt-6 text-xs text-muted [animation-delay:320ms] xl:grid-cols-4">
-              {stack.map(({ area, tools }) => (
-                <div key={area}>
-                  <dt className="text-sm font-bold text-foreground">{area}</dt>
-                  <dd className="mt-0.5 leading-relaxed">{tools}</dd>
+            <dl className="animate-rise mt-12 flex gap-x-6 whitespace-nowrap sm:gap-x-10 [animation-delay:320ms]">
+              {facts.map(({ value, label }) => (
+                <div key={value} className="flex flex-col-reverse">
+                  <dt className="text-sm text-muted sm:text-base">{label}</dt>
+                  <dd className="text-lg font-bold text-foreground sm:text-xl">{value}</dd>
                 </div>
               ))}
             </dl>
