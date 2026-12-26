@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Juan Peñalver">
+  <title>Juan Peñalver</title>
+  <style>
+    /* El azulón del logotipo funciona sobre pestañas claras; en modo oscuro se
+       aclara un punto para que el icono no se funda con la barra del navegador. */
+    .tile { fill: #0f172a }
+    @media (prefers-color-scheme: dark) { .tile { fill: #111c33 } }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <path d="M42 18.5V35A11 11 0 0 1 21.474 40.5"
+        fill="none" stroke="#00cbff" stroke-width="11" stroke-linecap="round"/>
+</svg>

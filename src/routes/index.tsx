@@ -16,9 +16,9 @@ import { ScrollProgress } from '#/components/motion/ScrollProgress'
 export const Route = createFileRoute('/')({
   head: () =>
     seo({
-      title: 'Juan Peñalver | Desarrollador React & Web Full Stack en Murcia',
+      title: 'Juan Peñalver | Desarrollador React & DevOps en Murcia',
       description:
-        'Portfolio de Juan Peñalver. Desarrollador Web Full Stack, experto en React y DevOps en Murcia, San Javier y zona de costa. Especialista en Node.js y automatizaciones.',
+        'Desarrollador web full stack en Murcia y San Javier: React, Node.js, DevOps e integraciones ERP. Mira mis proyectos y hablemos de tu web.',
       keywords: `desarrollador Juan Peñalver, desarrollador web murcia, programador react murcia, desarrollador zona costa, full stack murcia, devops levante, experto react, ${SKILL_KEYWORDS}, ${GEO_KEYWORDS}`,
       canonicalPath: '/',
       // El schema Person/WebSite vive en __root (aplica a todo el sitio).

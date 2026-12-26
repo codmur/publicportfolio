@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacidad")({
 		seo({
 			title: "Política de Privacidad · Juan Peñalver",
 			description:
-				"Información legal sobre el tratamiento de datos personales en el portfolio de acuerdo con el RGPD.",
+				"Cómo trato los datos personales que me envías desde este portfolio: finalidad, base legal, conservación y tus derechos según el RGPD.",
 			canonicalPath: "/privacidad",
 		}),
 	component: PrivacidadPage,

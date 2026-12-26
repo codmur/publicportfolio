@@ -17,9 +17,9 @@ import {
 export const Route = createFileRoute("/about")({
 	head: () =>
 		seo({
-			title: 'Sobre Mí · Trayectoria y Experiencia de Juan Peñalver',
+			title: 'Sobre mí · Trayectoria de Juan Peñalver, dev & DevOps',
 			description:
-				'Conoce mi trayectoria profesional como Desarrollador Web & DevOps. Experiencia en integración ERP y desarrollo frontend/backend.',
+				'Mi trayectoria como desarrollador web y DevOps: formación DAW, experiencia en JNC y NTT Data, integraciones ERP y desarrollo frontend y backend.',
 			keywords: `trayectoria desarrollador, Juan Peñalver, DAW, IES Dos Mares, JNC, NTT Data, ${GEO_KEYWORDS}`,
 			canonicalPath: '/about',
 			type: 'profile',
