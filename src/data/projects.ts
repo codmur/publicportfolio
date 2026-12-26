@@ -125,6 +125,17 @@ export const defaultProjects: Project[] = [
     images: [shot('rag-chat', 'Respuesta de prueba con tabla y fuentes citadas')],
   },
   {
+    id: 'bgremover',
+    title: 'BgRemover',
+    description:
+      'Quita el fondo de una foto con IA. La subes y la descargas recortada, en español o en inglés.',
+    category: 'IA',
+    tags: ['TanStack Start', 'Supabase', 'HeroUI', 'Paraglide'],
+    githubUrl: 'https://github.com/codmur/removebackgroung',
+    liveUrl: 'https://bgremove.p3n4lv3r.es/',
+    images: [shot('bgremover-portada', 'Portada con comparador de antes y después')],
+  },
+  {
     id: 'victoria-seguros',
     title: 'Victoria Seguros',
     description:
@@ -168,17 +179,6 @@ export const defaultProjects: Project[] = [
     ],
   },
   {
-    id: 'bgremover',
-    title: 'BgRemover',
-    description:
-      'Quita el fondo de una foto con IA. La subes y la descargas recortada, en español o en inglés.',
-    category: 'IA',
-    tags: ['TanStack Start', 'Supabase', 'HeroUI', 'Paraglide'],
-    githubUrl: 'https://github.com/codmur/removebackgroung',
-    liveUrl: 'https://bgremove.p3n4lv3r.es/',
-    images: [shot('bgremover-portada', 'Portada con comparador de antes y después')],
-  },
-  {
     id: 'esthelia',
     title: 'Esthelia Eventos',
     description:
@@ -187,6 +187,37 @@ export const defaultProjects: Project[] = [
     tags: ['TanStack Start', 'HeroUI', 'Tailwind CSS', 'UI/UX'],
     liveUrl: 'https://estheliaeventos.com/',
     images: [shot('esthelia-portada', 'Portada')],
+  },
+  {
+    id: 'conversation-ai',
+    title: 'Conversation AI',
+    description:
+      'Graba una conversación, muestra el texto en directo y la resume en decisiones, tareas y fechas.',
+    category: 'IA',
+    tags: ['React', 'PWA', 'Express', 'PostgreSQL', 'OpenAI'],
+    images: [
+      shot('conversation-ai-movil', 'Grabación, resumen y transcripción en el móvil'),
+      shot('conversation-ai-resumen', 'Resumen con decisiones y tareas'),
+      shot('conversation-ai-texto', 'Transcripción con el minuto de cada frase'),
+      shot('conversation-ai-grabar', 'Texto en directo mientras se graba'),
+    ],
+  },
+  {
+    id: 'vencimientos',
+    title: 'Avisos de vencimiento de contratos',
+    description:
+      'Avisa por WhatsApp y correo cuando un contrato está a punto de vencer.',
+    category: 'Automatización',
+    tags: ['WhatsApp API', 'Mailing', 'Cron'],
+  },
+  {
+    id: 'correo',
+    title: 'API de envío de correo',
+    description:
+      'Servicio que envía correos automáticos y campañas desde cualquier aplicación de la empresa.',
+    category: 'Backend',
+    tags: ['Node.js', 'Mailer', 'API REST'],
+    images: apiRestNode,
   },
   {
     id: 'crm-sat',
@@ -205,31 +236,5 @@ export const defaultProjects: Project[] = [
     category: 'Mobile',
     tags: ['Mobile', 'Gestión', 'Picking'],
     images: pickingImage,
-  },
-  {
-    id: 'conversation-ai',
-    title: 'Conversation AI',
-    description:
-      'Graba una conversación, muestra el texto en directo y la resume en decisiones, tareas y fechas.',
-    category: 'IA',
-    tags: ['React', 'PWA', 'Express', 'PostgreSQL', 'OpenAI'],
-    images: [shot('conversation-ai-acceso', 'Pantalla de acceso')],
-  },
-  {
-    id: 'vencimientos',
-    title: 'Avisos de vencimiento de contratos',
-    description:
-      'Avisa por WhatsApp y correo cuando un contrato está a punto de vencer.',
-    category: 'Automatización',
-    tags: ['WhatsApp API', 'Mailing', 'Cron'],
-  },
-  {
-    id: 'correo',
-    title: 'API de envío de correo',
-    description:
-      'Servicio que envía correos automáticos y campañas desde cualquier aplicación de la empresa.',
-    category: 'Backend',
-    tags: ['Node.js', 'Mailer', 'API REST'],
-    images: apiRestNode,
   },
 ]
