@@ -67,7 +67,7 @@ export const technologies: Technology[] = [
     category: 'DevOps',
     level: 'En uso',
     desc: 'Servidor de las webs estáticas dentro de cada contenedor: rutas, caché y cabeceras de seguridad.',
-    icons: [`${DEVICON}/nginx/nginx-original.svg`]
+    icons: ['/tech/nginx.svg']
   },
   {
     name: 'Claude API',

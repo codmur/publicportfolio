@@ -28,7 +28,7 @@ const services = [
   { logo: `${DEVICON}/react/react-original.svg`, color: '#1d63ed', column: -1, row: 0 },
   { logo: `${DEVICON}/nodejs/nodejs-original.svg`, color: '#0b7fab', column: 0, row: 0 },
   { logo: `${DEVICON}/postgresql/postgresql-original.svg`, color: '#4457c9', column: 1, row: 0 },
-  { logo: `${DEVICON}/nginx/nginx-original.svg`, color: '#0f9488', column: -0.5, row: 1 },
+  { logo: '/tech/nginx.svg', color: '#0f9488', column: -0.5, row: 1 },
   { logo: `${AI_ICONS}/n8n-color.svg`, color: '#2f7df6', column: 0.5, row: 1 },
 ]
 
@@ -80,9 +80,9 @@ export function createContainers(onLoad: () => void) {
   // Vista tres cuartos, para que se lea el volumen.
   group.rotation.set(0.3, -0.42, 0)
 
-  const sun = new DirectionalLight('#ffffff', 2.4)
+  const sun = new DirectionalLight('#ffffff', 2)
   sun.position.set(-0.6, 1, 1.2)
-  group.add(new AmbientLight('#ffffff', 1.5), sun, sun.target)
+  group.add(new AmbientLight('#ffffff', 1.1), sun, sun.target)
 
   const disposables: { dispose: () => void }[] = []
   const track = <T extends { dispose: () => void }>(item: T) => {
@@ -204,7 +204,7 @@ export function createContainers(onLoad: () => void) {
         const away = drop < 1 ? 1 - land(drop) : leave
         const firstDrop = time !== null && time < ROLL_START
         const slides = row === 0 && !firstDrop
-        mesh.position.set(home.x, home.y + (slides ? 0 : away * 0.22), slides ? away * 0.24 : 0)
+        mesh.position.set(home.x, home.y + (slides ? 0 : away * 0.16), slides ? away * 0.24 : 0)
         const opacity = drop < 1 ? clamp(drop * 3) : 1 - leave
         mesh.visible = opacity > 0.01
         for (const material of materials) material.opacity = opacity

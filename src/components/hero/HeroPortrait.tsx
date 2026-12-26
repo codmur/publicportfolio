@@ -4,7 +4,7 @@ import { Pause, Play } from 'lucide-react'
 import type { HeroScene } from './scene'
 
 /**
- * Foto con las tecnologías orbitando alrededor en 3D.
+ * Foto rodeada de los logos en 3D, sobre unos contenedores que se despliegan.
  *
  * Three.js se descarga aparte cuando la página ya se ve. Si falla, o no hay
  * WebGL, queda la foto con su halo, que no depende de JavaScript.
@@ -72,7 +72,7 @@ export function HeroPortrait() {
       <canvas
         ref={canvasRef}
         aria-hidden
-        className={`pointer-events-none absolute left-[-24%] top-[-10%] h-[128%] w-[148%] transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}
+        className={`pointer-events-none absolute left-[-24%] top-[-22%] h-[140%] w-[148%] transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}
       />
       {ready && !reducedMotion && (
         <button
