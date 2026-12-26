@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Github, Linkedin, ExternalLink } from "lucide-react";
+import { Wordmark } from "./Wordmark";
 
 const footerLinks = [
 	{ to: "/#proyectos", label: "Proyectos" },
@@ -22,11 +23,7 @@ export default function Footer() {
 							to="/"
 							className="group mb-4 flex items-center gap-2.5 no-underline"
 						>
-							<img
-								src="/logojuan.png"
-								alt="Juan Peñalver Logo"
-								className="h-12 w-auto object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0"
-							/>
+							<Wordmark />
 						</Link>
 						<p className="max-w-xs text-sm leading-relaxed text-muted">
 							Webs, productos con IA y automatizaciones. Desde San Javier, Murcia.

@@ -3,8 +3,7 @@ import { useReducedMotion } from 'motion/react'
 import type { Waves } from './waves'
 
 /**
- * Fondo del hero: luces de color y un mar de puntos en 3D que se pierde en el
- * horizonte. Sin WebGL quedan las luces, que son sólo CSS.
+ * Fondo del hero: luces de color y un mar de puntos en 3D, por el Mar Menor. Sin WebGL quedan las luces, que son sólo CSS.
  */
 export function HeroBackdrop({ paused }: { paused: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -37,8 +36,8 @@ export function HeroBackdrop({ paused }: { paused: boolean }) {
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      {/* Luces: cian arriba, índigo tras la foto y un horizonte azul. */}
-      <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_12%_0%,oklch(78%_0.15_220/0.2),transparent_70%),radial-gradient(45%_60%_at_82%_38%,oklch(58%_0.2_275/0.22),transparent_72%),radial-gradient(70%_30%_at_55%_78%,oklch(66%_0.17_245/0.16),transparent_75%)]" />
+      {/* Luces de agua: arriba, tras la foto y en el horizonte. */}
+      <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_12%_0%,oklch(72%_0.1_190/0.2),transparent_70%),radial-gradient(45%_60%_at_82%_38%,oklch(62%_0.1_205/0.2),transparent_72%),radial-gradient(70%_30%_at_55%_78%,oklch(70%_0.1_190/0.18),transparent_75%)]" />
       {/* En escritorio se apaga a la izquierda, donde va el texto. */}
       <canvas
         ref={canvasRef}

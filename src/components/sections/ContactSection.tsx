@@ -15,7 +15,7 @@ export function ContactSection() {
     <section id="contacto" className="scroll-mt-16 border-t border-border/40 px-4 py-20 sm:px-8 lg:py-28">
       <Reveal
         from="zoom"
-        className="mx-auto max-w-4xl rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-indigo-500/10 px-6 py-14 text-center sm:px-12"
+        className="mx-auto max-w-4xl rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-brand/10 px-6 py-14 text-center sm:px-12"
       >
         <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Cuéntame qué necesitas

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap");
 @import "tailwindcss";
 @import "@heroui/styles";
 @import "@heroui-pro/react/css";
@@ -10,9 +10,10 @@
 }
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-primary: oklch(78.00% 0.1600 225.00);
-  --color-primary-foreground: oklch(15% 0.0300 225.00);
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, sans-serif;
+  --color-primary: oklch(88% 0.1750 100);
+  --color-primary-foreground: oklch(24% 0.0400 215);
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-delayed: float-delayed 7s ease-in-out infinite 1s;
@@ -44,7 +45,7 @@
 
 /*
  * Juan Peñalver — Theme Customization
- * Blue-cyan oklch theme (light/dark)
+ * Azul petróleo del Mar Menor y amarillo limón de la huerta (claro y oscuro).
  * @see https://heroui.com/docs/react/getting-started/theming
  */
 
@@ -52,9 +53,32 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Como texto, el cian de marca no contrasta sobre fondo claro. */
+/* Como texto, el amarillo de marca no contrasta sobre fondo claro. */
 :root:not(.dark) .text-primary {
   color: var(--brand-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* Pinta sólo la virgulilla: el degradado cambia de color justo sobre la n. */
+.enye {
+  display: inline-block;
+  line-height: 1;
+  color: transparent;
+  background: linear-gradient(var(--tilde) 28%, var(--foreground) 28%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (forced-colors: active) {
+  .enye {
+    color: CanvasText;
+    background: none;
+  }
 }
 
 /* Luz que sigue al ratón en las tarjetas de proyecto (ver ProjectCard). */
@@ -69,7 +93,7 @@ html {
   transition: opacity 0.3s;
   background: radial-gradient(
     320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    oklch(78% 0.16 225 / 0.14),
+    oklch(88% 0.175 100 / 0.12),
     transparent 70%
   );
 }
@@ -101,37 +125,39 @@ html {
 [data-theme="light"],
 [data-theme="default"] {
   /* Theme Colors (Light Mode) */
-  --accent: oklch(78.00% 0.1600 225.00);
-  --accent-foreground: oklch(15% 0.0300 225.00);
-  --background: oklch(97.02% 0.0015 225.00);
-  --border: oklch(90.00% 0.0015 225.00);
+  --accent: oklch(88% 0.1750 100);
+  --accent-foreground: oklch(24% 0.0400 215);
+  --background: oklch(97.6% 0.0080 190);
+  --border: oklch(88% 0.0150 195);
   --danger: oklch(65.32% 0.2335 22.28);
   --danger-foreground: oklch(99.11% 0 0);
-  --default: oklch(94.00% 0.0015 225.00);
-  --default-foreground: oklch(21.03% 0.0059 225.00);
-  --field-background: oklch(100.00% 0.0008 225.00);
+  --default: oklch(93.5% 0.0140 192);
+  --default-foreground: oklch(24% 0.0400 215);
+  --field-background: oklch(100% 0 0);
   --field-border: transparent;
-  --field-foreground: oklch(21.03% 0.0015 225.00);
-  --field-placeholder: oklch(55.17% 0.0030 225.00);
-  --focus: oklch(78.00% 0.1600 225.00);
-  --foreground: oklch(21.03% 0.0015 225.00);
-  --muted: oklch(46% 0.0100 235.00);
+  --field-foreground: oklch(24% 0.0400 215);
+  --field-placeholder: oklch(44% 0.0300 210);
+  --focus: oklch(50% 0.1000 205);
+  --foreground: oklch(24% 0.0400 215);
+  --muted: oklch(44% 0.0300 210);
   /* El color de marca, oscurecido para que se lea como texto en claro. */
-  --brand-text: oklch(49% 0.1200 238.00);
-  --overlay: oklch(100.00% 0.0004 225.00);
-  --overlay-foreground: oklch(21.03% 0.0015 225.00);
-  --scrollbar: oklch(87.10% 0.0015 225.00);
-  --segment: oklch(100.00% 0.0015 225.00);
-  --segment-foreground: oklch(21.03% 0.0015 225.00);
-  --separator: oklch(92.00% 0.0015 225.00);
+  --brand-text: oklch(43% 0.0850 205);
+  /* La virgulilla de la firma (ver Wordmark). */
+  --tilde: oklch(76% 0.1600 88);
+  --overlay: oklch(100% 0 0);
+  --overlay-foreground: oklch(24% 0.0400 215);
+  --scrollbar: oklch(88% 0.0150 195);
+  --segment: oklch(100% 0 0);
+  --segment-foreground: oklch(24% 0.0400 215);
+  --separator: oklch(88% 0.0150 195);
   --success: oklch(73.29% 0.1941 147.35);
   --success-foreground: oklch(21.03% 0.0059 147.35);
-  --surface: oklch(100.00% 0.0008 225.00);
-  --surface-foreground: oklch(21.03% 0.0015 225.00);
-  --surface-secondary: oklch(95.24% 0.0012 225.00);
-  --surface-secondary-foreground: oklch(21.03% 0.0015 225.00);
-  --surface-tertiary: oklch(93.73% 0.0012 225.00);
-  --surface-tertiary-foreground: oklch(21.03% 0.0015 225.00);
+  --surface: oklch(100% 0 0);
+  --surface-foreground: oklch(24% 0.0400 215);
+  --surface-secondary: oklch(94.5% 0.0150 192);
+  --surface-secondary-foreground: oklch(24% 0.0400 215);
+  --surface-tertiary: oklch(92.5% 0.0170 192);
+  --surface-tertiary-foreground: oklch(24% 0.0400 215);
   --warning: oklch(78.19% 0.1590 68.87);
   --warning-foreground: oklch(21.03% 0.0059 68.87);
 
@@ -139,45 +165,44 @@ html {
   --radius: 0.5rem;
   --field-radius: 0.75rem;
 
-  /* Font Family */
-  /* Make sure to load Inter font in your app */
-  --font-sans: var(--font-inter);
 }
 
 .dark,
 [data-theme="dark"] {
   color-scheme: dark;
   /* Theme Colors (Dark Mode) */
-  --accent: oklch(78.00% 0.1600 225.00);
-  --accent-foreground: oklch(15% 0.0300 225.00);
-  --background: oklch(12.00% 0.0015 225.00);
-  --border: oklch(28.00% 0.0015 225.00);
+  --accent: oklch(88% 0.1750 100);
+  --accent-foreground: oklch(24% 0.0400 215);
+  --background: oklch(19% 0.0320 215);
+  --border: oklch(34% 0.0350 212);
   --danger: oklch(59.40% 0.1973 21.17);
   --danger-foreground: oklch(99.11% 0 0);
-  --default: oklch(27.40% 0.0015 225.00);
-  --default-foreground: oklch(99.11% 0 0);
-  --field-background: oklch(21.03% 0.0030 225.00);
+  --default: oklch(30% 0.0370 212);
+  --default-foreground: oklch(97% 0.0100 100);
+  --field-background: oklch(24% 0.0360 213);
   --field-border: transparent;
-  --field-foreground: oklch(99.11% 0.0015 225.00);
-  --field-placeholder: oklch(70.50% 0.0030 225.00);
-  --focus: oklch(78.00% 0.1600 225.00);
-  --foreground: oklch(99.11% 0.0015 225.00);
-  --muted: oklch(77% 0.0080 235.00);
-  --brand-text: oklch(80% 0.1400 225.00);
-  --overlay: oklch(21.03% 0.0030 225.00);
-  --overlay-foreground: oklch(99.11% 0.0015 225.00);
-  --scrollbar: oklch(70.50% 0.0015 225.00);
-  --segment: oklch(39.64% 0.0015 225.00);
-  --segment-foreground: oklch(99.11% 0.0015 225.00);
-  --separator: oklch(25.00% 0.0015 225.00);
+  --field-foreground: oklch(97% 0.0100 100);
+  --field-placeholder: oklch(80% 0.0220 200);
+  --focus: oklch(88% 0.1750 100);
+  --foreground: oklch(97% 0.0100 100);
+  --muted: oklch(80% 0.0220 200);
+  --brand-text: oklch(89% 0.1600 100);
+  /* La virgulilla de la firma (ver Wordmark). */
+  --tilde: oklch(88% 0.1750 100);
+  --overlay: oklch(24% 0.0360 213);
+  --overlay-foreground: oklch(97% 0.0100 100);
+  --scrollbar: oklch(34% 0.0350 212);
+  --segment: oklch(29.5% 0.0380 213);
+  --segment-foreground: oklch(97% 0.0100 100);
+  --separator: oklch(34% 0.0350 212);
   --success: oklch(73.29% 0.1941 147.35);
   --success-foreground: oklch(21.03% 0.0059 147.35);
-  --surface: oklch(21.03% 0.0030 225.00);
-  --surface-foreground: oklch(99.11% 0.0015 225.00);
-  --surface-secondary: oklch(25.70% 0.0023 225.00);
-  --surface-secondary-foreground: oklch(99.11% 0.0015 225.00);
-  --surface-tertiary: oklch(27.21% 0.0023 225.00);
-  --surface-tertiary-foreground: oklch(99.11% 0.0015 225.00);
+  --surface: oklch(24% 0.0360 213);
+  --surface-foreground: oklch(97% 0.0100 100);
+  --surface-secondary: oklch(27% 0.0370 213);
+  --surface-secondary-foreground: oklch(97% 0.0100 100);
+  --surface-tertiary: oklch(29.5% 0.0380 213);
+  --surface-tertiary-foreground: oklch(97% 0.0100 100);
   --warning: oklch(82.03% 0.1392 72.88);
   --warning-foreground: oklch(21.03% 0.0059 72.88);
 }

@@ -101,7 +101,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				{/* Debe ir sin defer y antes del body: evita el flash de tema claro */}
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 			</head>
-			<body className="bg-background font-sans antialiased [overflow-wrap:anywhere] selection:bg-[oklch(62%_0.18_295/0.2)]">
+			<body className="bg-background font-sans antialiased [overflow-wrap:anywhere] selection:bg-primary/40">
 				<AppLayout>{children}</AppLayout>
 				<CookieBanner />
 

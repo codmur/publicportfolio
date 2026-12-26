@@ -70,8 +70,8 @@ function AboutPage() {
 			{/* ── Hero ── */}
 			<section className="relative overflow-hidden px-4 pb-16 pt-14 sm:px-8 sm:pt-24">
 				{/* Background decorative glows */}
-				<div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(circle,oklch(78.00%_0.1600_225.00/0.12),transparent_65%)]" />
-				<div className="pointer-events-none absolute -bottom-20 right-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,oklch(78.00%_0.1600_225.00/0.08),transparent_65%)]" />
+				<div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(circle,oklch(88%_0.175_100/0.12),transparent_65%)]" />
+				<div className="pointer-events-none absolute -bottom-20 right-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,oklch(60%_0.1_200/0.12),transparent_65%)]" />
 
 				<div className="relative mx-auto max-w-5xl">
 					<div className="grid items-center gap-12 lg:grid-cols-2">
@@ -103,8 +103,8 @@ function AboutPage() {
 										size="lg"
 										className="gap-2 font-semibold text-white"
 										style={{
-											backgroundColor: "oklch(78.00% 0.1600 225.00)",
-											color: "oklch(15% 0.0300 225.00)"
+											backgroundColor: "var(--accent)",
+											color: "var(--accent-foreground)"
 										}}
 									>
 										Contactar
@@ -207,7 +207,7 @@ function AboutPage() {
 			{/* ── CTA final ── */}
 			<section className="px-4 pb-20 pt-6 sm:px-8">
 				<div className="mx-auto max-w-3xl text-center">
-					<Card className="overflow-hidden border border-border bg-gradient-to-br from-primary/[0.03] to-indigo-500/[0.03]">
+					<Card className="overflow-hidden border border-border bg-gradient-to-br from-primary/[0.03] to-brand/[0.05]">
 						<Card.Content className="px-6 py-12 sm:px-12">
 							<h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
 								¿Hablamos de tu próximo proyecto?
@@ -221,8 +221,8 @@ function AboutPage() {
 										size="lg"
 										className="gap-2 font-semibold text-white"
 										style={{
-											backgroundColor: "oklch(78.00% 0.1600 225.00)",
-											color: "oklch(15% 0.0300 225.00)"
+											backgroundColor: "var(--accent)",
+											color: "var(--accent-foreground)"
 										}}
 									>
 										Escribir Mensaje

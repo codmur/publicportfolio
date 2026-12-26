@@ -12,6 +12,7 @@ import {
 	FileText,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import { Wordmark } from "./Wordmark";
 
 // ── Active state hook ────────────────────────────────────────────────────────
 function useActive() {
@@ -41,11 +42,7 @@ export function SidebarInner() {
 						to="/"
 						className="group flex w-full items-center justify-center no-underline outline-none"
 					>
-						<img
-							src="/logojuan.png"
-							alt="Juan Peñalver Logo"
-							className={`object-contain transition-all duration-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.1)] group-hover:scale-105 group-hover:drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)] ${isOpen ? "h-16 w-auto max-w-full" : "h-8 w-auto max-w-[32px]"}`}
-						/>
+						<Wordmark compact={!isOpen} />
 					</Link>
 				</div>
 			</Sidebar.Header>
@@ -96,18 +93,18 @@ export function SidebarInner() {
 							<Sidebar.MenuLabel>Servicios</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
-						{/* Trayectoria */}
+						{/* Sobre mí */}
 						<Sidebar.MenuItem
 							id="sobre-mi"
-							textValue="Trayectoria"
-							href="/#timeline"
-							isCurrent={isActive("/", false, "timeline")}
-							tooltip="Trayectoria"
+							textValue="Sobre mí"
+							href="/#sobre-mi"
+							isCurrent={isActive("/", false, "sobre-mi")}
+							tooltip="Sobre mí"
 						>
 							<Sidebar.MenuIcon>
 								<User className="size-4" />
 							</Sidebar.MenuIcon>
-							<Sidebar.MenuLabel>Trayectoria</Sidebar.MenuLabel>
+							<Sidebar.MenuLabel>Sobre mí</Sidebar.MenuLabel>
 						</Sidebar.MenuItem>
 
 						{/* Tecnologías */}
@@ -188,8 +185,8 @@ export function SidebarInner() {
 									fullWidth
 									className="gap-1.5 font-semibold text-white"
 									style={{
-										backgroundColor: "oklch(78.00% 0.1600 225.00)",
-										color: "oklch(15% 0.0300 225.00)"
+										backgroundColor: "var(--accent)",
+										color: "var(--accent-foreground)"
 									}}
 								>
 									<Mail className="size-3.5" />

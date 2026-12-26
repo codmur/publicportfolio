@@ -55,15 +55,15 @@ export default function CookieBanner() {
 	return (
 		<div className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-4xl animate-[slideUp_0.4s_ease-out] md:bottom-6">
 			<div
-				className="rounded-2xl border border-[oklch(62%_0.18_295/0.2)] bg-background/85 p-5 shadow-[0_20px_50px_oklch(20%_0.015_295/0.15)] backdrop-blur-lg md:p-6"
+				className="rounded-2xl border border-[oklch(55%_0.09_205/0.2)] bg-background/85 p-5 shadow-[0_20px_50px_oklch(20%_0.03_215/0.15)] backdrop-blur-lg md:p-6"
 				style={{
 					boxShadow:
-						"0 20px 40px -10px oklch(62% 0.18 295 / 0.12), 0 0 0 1px oklch(62% 0.18 295 / 0.15)",
+						"0 20px 40px -10px oklch(55% 0.09 205 / 0.12), 0 0 0 1px oklch(55% 0.09 205 / 0.15)",
 				}}
 			>
 				<div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 					<div className="flex items-start gap-4">
-						<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[oklch(62%_0.18_295/0.1)] text-[oklch(62%_0.18_295)]">
+						<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[oklch(55%_0.09_205/0.1)] text-brand">
 							<ShieldCheck className="h-5 w-5" />
 						</div>
 						<div>
@@ -95,8 +95,8 @@ export default function CookieBanner() {
 							onPress={handleAccept}
 							className="font-semibold text-xs md:text-sm"
 							style={{
-								background: "oklch(62% 0.18 295)",
-								color: "white",
+								background: "var(--accent)",
+								color: "var(--accent-foreground)",
 							}}
 						>
 							Aceptar todo
@@ -105,8 +105,8 @@ export default function CookieBanner() {
 				</div>
 
 				{/* Enlace a políticas o info adicional */}
-				<div className="mt-3 flex items-center gap-1 border-t border-[oklch(62%_0.18_295/0.1)] pt-2.5 text-[10px] text-muted md:text-xs">
-					<Info className="h-3.5 w-3.5 text-[oklch(62%_0.18_295)]" />
+				<div className="mt-3 flex items-center gap-1 border-t border-[oklch(55%_0.09_205/0.1)] pt-2.5 text-[10px] text-muted md:text-xs">
+					<Info className="h-3.5 w-3.5 text-brand" />
 					<span>
 						Cumplimos con el RGPD. Puedes cambiar de opinión borrando las
 						cookies de tu navegador en cualquier momento.

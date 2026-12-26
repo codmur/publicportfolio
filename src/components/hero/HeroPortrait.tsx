@@ -51,13 +51,13 @@ export function HeroPortrait({ paused, onTogglePaused }: Props) {
       {/* Halo: separa la ropa oscura del fondo en el tema oscuro. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-[-12%] bottom-[-4%] top-[-6%] rounded-full bg-[radial-gradient(closest-side,oklch(72%_0.15_235/0.6),oklch(62%_0.17_265/0.28)_55%,transparent)] blur-xl"
+        className="pointer-events-none absolute inset-x-[-12%] bottom-[-4%] top-[-6%] rounded-full bg-[radial-gradient(closest-side,oklch(70%_0.1_195/0.45),oklch(60%_0.09_205/0.2)_55%,transparent)] blur-xl"
       />
       {/* Disco sobre el que se apoya la foto; su curva inferior la recorta. */}
       <div className="relative overflow-hidden rounded-b-[50%_44%]">
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 top-[12%] rounded-[50%] bg-[linear-gradient(160deg,oklch(80%_0.13_220),oklch(58%_0.19_265))]"
+          className="absolute inset-x-0 bottom-0 top-[12%] rounded-[50%] bg-[linear-gradient(160deg,oklch(91%_0.165_103),oklch(82%_0.17_86))]"
         />
         {/* Imagen LCP: se prioriza y nunca se difiere. */}
         <img

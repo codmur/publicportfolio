@@ -3,6 +3,7 @@ import { Button } from '@heroui/react'
 import { ArrowRight } from 'lucide-react'
 import { HeroBackdrop } from '#/components/hero/HeroBackdrop'
 import { HeroPortrait } from '#/components/hero/HeroPortrait'
+import { Enye } from '#/components/Wordmark'
 import { defaultProjects } from '#/data/projects'
 import { RotatingText } from '#/components/motion/RotatingText'
 
@@ -29,16 +30,18 @@ export function HeroSection() {
             </p>
 
             <h1 className="animate-rise text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground [animation-delay:80ms] sm:text-5xl lg:text-6xl">
-              Soy Juan Peñalver. Desarrollo{' '}
+              Soy Juan Pe
+              <Enye />
+              alver. Desarrollo{' '}
               <RotatingText
                 phrases={['webs y aplicaciones', 'productos con IA', 'interfaces Web3', 'automatizaciones']}
-                className="bg-gradient-to-r from-brand to-indigo-500 bg-clip-text text-transparent dark:to-indigo-400"
+                className="text-brand"
               />
             </h1>
 
             <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-muted [animation-delay:160ms] sm:text-xl">
-              Diseño, programo y publico el producto entero, desde la primera pantalla hasta el
-              servidor.
+              Desde San Javier, junto al Mar Menor. Diseño, programo y publico el producto entero, de
+              la primera pantalla al servidor.
             </p>
 
             <div className="animate-rise mt-8 flex flex-wrap items-center gap-4 [animation-delay:240ms]">

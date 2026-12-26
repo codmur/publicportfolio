@@ -104,7 +104,7 @@ export function createHeroScene({ canvas, photo, still }: Options): HeroScene {
   // ── Tema y tamaño ─────────────────────────────────────────────────────────
   const applyTheme = () => {
     const dark = isDark()
-    dustMaterial.color = new Color(dark ? '#7fdcff' : '#4a9fc4')
+    dustMaterial.color = new Color(dark ? '#a8efe6' : '#3d8f9c')
     dustMaterial.opacity = dark ? 0.55 : 0.4
     figures.setTheme(dark)
     draw()

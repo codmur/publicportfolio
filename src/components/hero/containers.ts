@@ -97,9 +97,9 @@ export function createContainers(onLoad: () => void) {
   const drawFront = (logo?: HTMLImageElement) => {
     const { ctx, texture } = front
     if (!ctx) return
-    ctx.fillStyle = '#1c242b'
+    ctx.fillStyle = '#0f3038'
     ctx.fillRect(0, 0, 1024, 136)
-    ctx.strokeStyle = '#3d4c57'
+    ctx.strokeStyle = '#2f6470'
     ctx.lineWidth = 6
     ctx.strokeRect(3, 3, 1018, 130)
     if (logo) ctx.drawImage(logo, 36, 24, 88, 88)
@@ -110,7 +110,7 @@ export function createContainers(onLoad: () => void) {
     texture.needsUpdate = true
   }
   drawFront()
-  const metal = track(new MeshLambertMaterial({ color: '#2b363f' }))
+  const metal = track(new MeshLambertMaterial({ color: '#1d4650' }))
   const frontMaterial = track(new MeshLambertMaterial({ map: track(front.texture) }))
   const server = new Mesh(
     track(new BoxGeometry(serverWidth, serverHeight, DEPTH * 1.35)),

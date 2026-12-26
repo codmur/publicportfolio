@@ -83,7 +83,7 @@ export function Timeline() {
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeading title="Mi trayectoria">
-          De mantener la web de una multinacional a crear productos propios y trabajar en Web3.
+          Dónde he trabajado y qué he hecho en cada sitio.
         </SectionHeading>
 
         <div className="grid gap-14 lg:grid-cols-12">

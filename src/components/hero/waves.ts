@@ -130,8 +130,8 @@ export function createWaves(canvas: HTMLCanvasElement, still: boolean, startPaus
 
   const applyTheme = () => {
     const dark = document.documentElement.classList.contains('dark')
-    uniforms.uLow.value.set(dark ? '#3b4fd8' : '#7c8cf0')
-    uniforms.uHigh.value.set(dark ? '#35d0ff' : '#0a9bd6')
+    uniforms.uLow.value.set(dark ? '#0f7a86' : '#6fb3bd')
+    uniforms.uHigh.value.set(dark ? '#7ff0e0' : '#0b7a8a')
     uniforms.uOpacity.value = dark ? 0.9 : 0.75
     draw()
   }

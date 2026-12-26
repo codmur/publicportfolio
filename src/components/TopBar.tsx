@@ -3,6 +3,7 @@ import { Button } from '@heroui/react'
 import { Sidebar } from '@heroui-pro/react/sidebar'
 import { FileText, Menu } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
+import { Wordmark } from './Wordmark'
 
 /**
  * TopBar — shown only on mobile (md:hidden).
@@ -16,14 +17,7 @@ export default function TopBar() {
 
       {/* Logo (left) */}
       <Link to="/" className="flex items-center gap-2 no-underline shrink-0">
-        <img
-          src="/logojuan.png"
-          alt="Juan Peñalver Logo"
-          className="h-10 w-auto object-contain drop-shadow-md shrink-0"
-        />
-        {/* <span className="font-mono text-sm font-bold tracking-tight text-foreground">
-          juan.dev
-        </span> */}
+        <Wordmark />
       </Link>
 
       {/* Actions (right) */}
