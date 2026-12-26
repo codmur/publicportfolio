@@ -2,7 +2,6 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 @import "@heroui-pro/react/css";
-@import "aos/dist/aos.css";
 
 @plugin "@tailwindcss/typography";
 
@@ -14,6 +13,16 @@
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-delayed: float-delayed 7s ease-in-out infinite 1s;
   --animate-float-reverse: float-reverse 8s ease-in-out infinite;
+  --animate-fadeIn: fade-in 0.4s ease-out both;
+  /* Entrada del hero. En CSS para que empiece sin esperar a JavaScript. */
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+  }
 
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
@@ -37,6 +46,43 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Luz que sigue al ratón en las tarjetas de proyecto (ver ProjectCard). */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    oklch(78% 0.16 225 / 0.14),
+    transparent 70%
+  );
+}
+
+@media (hover: hover) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 

@@ -1,5 +1,7 @@
 import { Button } from '@heroui/react'
 import { ArrowRight } from 'lucide-react'
+import { RotatingText } from '#/components/motion/RotatingText'
+import { TiltFrame } from '#/components/motion/TiltFrame'
 
 /**
  * Logos flotantes del hero.
@@ -23,18 +25,19 @@ export function HeroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Info Column */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Juan Peñalver <br />
-              <span className="bg-gradient-to-r from-primary via-primary/80 to-indigo-400 bg-clip-text text-transparent">
-                Web & Integraciones
-              </span>
+            <h1 className="animate-rise text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              Juan Peñalver{' '}
+              <RotatingText
+                phrases={['Web & Integraciones', 'Productos con IA', 'Automatización']}
+                className="bg-gradient-to-r from-primary via-primary/80 to-indigo-400 bg-clip-text text-transparent"
+              />
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Frontend Software Engineer especializado en React y arquitecturas modernas. Desarrollo aplicaciones escalables, automatizo procesos e integro APIs, ERPs y CRMs para transformar necesidades de negocio en soluciones eficientes y de alto rendimiento.
+            <p className="animate-rise [animation-delay:120ms] mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              Frontend Software Engineer especializado en React y arquitecturas modernas. Desarrollo aplicaciones escalables, creo productos con IA, automatizo procesos e integro APIs, ERPs y CRMs para transformar necesidades de negocio en soluciones eficientes y de alto rendimiento.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="animate-rise [animation-delay:240ms] mt-8 flex flex-wrap items-center gap-4">
               <a href="#proyectos">
                 <Button
                   size="lg"
@@ -56,7 +59,7 @@ export function HeroSection() {
             </div>
 
             {/* Technologies quick summary */}
-            <div className="mt-8 pt-6 border-t border-border/40 w-full grid grid-cols-3 gap-4 text-xs text-muted">
+            <div className="animate-rise [animation-delay:360ms] mt-8 pt-6 border-t border-border/40 w-full grid grid-cols-3 gap-4 text-xs text-muted">
               <div>
                 <span className="block font-bold text-foreground text-sm">Frontend</span>
                 React · TypeScript · Tailwind CSS
@@ -73,12 +76,12 @@ export function HeroSection() {
           </div>
 
           {/* Right Visual Column (Styled Professional Photo Avatar) */}
-          <div className="lg:col-span-5 flex justify-center items-center relative" data-aos="fade-left">
+          <div className="lg:col-span-5 flex justify-center items-center relative">
             {/* Geometric decoration in background */}
             <div className="absolute inset-0 bg-foreground/5 rounded-full blur-3xl pointer-events-none" />
 
             {/* Image Frame Container */}
-            <div className="relative w-72 h-72 sm:w-80 sm:h-80 group animate-float">
+            <TiltFrame className="relative w-72 h-72 sm:w-80 sm:h-80 group animate-rise [animation-delay:120ms]">
               <div className="absolute inset-0 rounded-3xl bg-foreground/10 blur-2xl group-hover:bg-foreground/15 transition-all duration-500" />
 
               {/* The Photo Frame */}
@@ -116,7 +119,7 @@ export function HeroSection() {
                   />
                 </div>
               ))}
-            </div>
+            </TiltFrame>
           </div>
         </div>
       </div>

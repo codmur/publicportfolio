@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Card, Button } from '@heroui/react'
 import { Stepper } from '@heroui-pro/react'
+import { Reveal } from '#/components/motion/Reveal'
 import { Cpu, Laptop, Repeat, Server, CheckCircle2 } from 'lucide-react'
 
 export function MethodologySection() {
@@ -9,7 +10,7 @@ export function MethodologySection() {
   return (
     <section className="px-4 py-20 sm:px-8 bg-surface-secondary/20 border-t border-border/30">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-12 text-center" data-aos="fade-up">
+        <Reveal className="mb-12 text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-primary font-mono">Metodología de Trabajo</span>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl mt-2">
             Flujo y Calidad en Ingeniería
@@ -17,11 +18,11 @@ export function MethodologySection() {
           <p className="mt-3 text-sm text-muted sm:text-base max-w-2xl mx-auto">
             Aplico principios de ingeniería de software para transformar requerimientos de negocio en soluciones técnicas robustas, mantenibles y escalables. Cada fase está pensada para minimizar riesgos y maximizar el valor entregado.
           </p>
-        </div>
+        </Reveal>
 
         <div className="flex flex-col gap-8">
           {/* Horizontal Stepper */}
-          <div className="max-w-3xl mx-auto w-full" data-aos="fade-up">
+          <Reveal className="max-w-3xl mx-auto w-full">
             <Stepper
               orientation="horizontal"
               currentStep={activeStep}
@@ -64,10 +65,10 @@ export function MethodologySection() {
                 </Stepper.Content>
               </Stepper.Step>
             </Stepper>
-          </div>
+          </Reveal>
 
           {/* Detail Card */}
-          <div className="max-w-4xl mx-auto w-full" data-aos="fade-up">
+          <Reveal className="max-w-4xl mx-auto w-full">
             <Card className="border border-border bg-surface p-6 sm:p-8 shadow-md">
               <Card.Content className="p-0">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-6">
@@ -170,7 +171,7 @@ export function MethodologySection() {
                 </div>
               </Card.Content>
             </Card>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

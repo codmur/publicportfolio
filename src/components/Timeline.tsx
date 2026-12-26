@@ -1,4 +1,7 @@
 import { Award, BookOpen } from 'lucide-react'
+import { motion } from 'motion/react'
+import { GrowingLine } from '#/components/motion/GrowingLine'
+import { Reveal } from '#/components/motion/Reveal'
 
 const experienceData = [
   {
@@ -70,7 +73,7 @@ export function Timeline() {
   return (
     <section id="timeline" className="px-4 py-20 sm:px-8 bg-background border-t border-border/40">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-12 text-center" data-aos="fade-up">
+        <Reveal className="mb-12 text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-primary font-mono">Trayectoria</span>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl mt-2">
             Experiencia & Educación
@@ -78,20 +81,25 @@ export function Timeline() {
           <p className="mt-3 text-sm text-muted sm:text-base max-w-2xl mx-auto">
             Mi evolución profesional y académica en el mundo del desarrollo de software.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid gap-12 md:grid-cols-2">
           {/* Experiencia Laboral */}
-          <div data-aos="fade-right">
+          <Reveal from="right">
             <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-2.5">
               <Award className="h-5 w-5 text-primary" />
               Experiencia Profesional
             </h3>
 
-            <div className="space-y-8 relative pl-4 border-l border-border/80">
+            <GrowingLine>
               {experienceData.map((item, index) => (
                 <div key={index} className="relative">
-                  <span
+                  <motion.span
+                    data-reveal
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, margin: '0px 0px -20% 0px' }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 16 }}
                     className={`absolute -left-[21px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-background ${item.active ? 'bg-primary' : 'bg-border'}`}
                   />
                   <span className={`text-sm font-bold font-mono block ${item.active ? 'text-primary' : 'text-muted'}`}>
@@ -104,20 +112,25 @@ export function Timeline() {
                   {item.description}
                 </div>
               ))}
-            </div>
-          </div>
+            </GrowingLine>
+          </Reveal>
 
           {/* Educación */}
-          <div data-aos="fade-left">
+          <Reveal from="left">
             <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-2.5">
               <BookOpen className="h-5 w-5 text-primary" />
               Formación
             </h3>
 
-            <div className="space-y-8 relative pl-4 border-l border-border/80">
+            <GrowingLine>
               {educationData.map((item, index) => (
                 <div key={index} className="relative">
-                  <span
+                  <motion.span
+                    data-reveal
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, margin: '0px 0px -20% 0px' }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 16 }}
                     className={`absolute -left-[21px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-background ${item.active ? 'bg-primary' : 'bg-border'}`}
                   />
                   <span className={`text-sm font-bold font-mono block ${item.active ? 'text-primary' : 'text-muted'}`}>
@@ -128,8 +141,8 @@ export function Timeline() {
                   {item.description}
                 </div>
               ))}
-            </div>
-          </div>
+            </GrowingLine>
+          </Reveal>
         </div>
       </div>
     </section>
