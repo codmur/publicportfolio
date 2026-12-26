@@ -58,16 +58,6 @@ const apiRestNode = [
 
 ]
 
-const crmSat = [
-  { alt: "Captura 1", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/f_auto,q_auto,w_1280/v1783603792/kanban10_ghfzsc.webp" }
-]
-
-const pickingImage = [
-  { alt: "Captura 1", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/f_auto,q_auto,w_1280/v1783603750/Captura_de_pantalla_2026-07-09_151635_az5bhr.png" },
-  { alt: "Captura 2", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/f_auto,q_auto,w_1280/v1783603777/Captura_de_pantalla_2026-07-09_151643_o1j7bw.png" },
-  { alt: "Captura 3", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/f_auto,q_auto,w_1280/v1783603749/Captura_de_pantalla_2026-07-09_151651_vd10e8.png" },
-]
-
 export const defaultProjects: Project[] = [
   {
     id: 'hodlienda',
@@ -223,18 +213,18 @@ export const defaultProjects: Project[] = [
     id: 'crm-sat',
     title: 'CRM para asistencia técnica',
     description:
-      'Gestión de clientes y seguimiento de averías para equipos de asistencia técnica.',
+      'Gestión de clientes y seguimiento de averías para equipos de asistencia técnica. Hecho para una empresa: la imagen es una ilustración.',
     category: 'Backend',
     tags: ['CRM', 'Gestión', 'Node.js'],
-    images: crmSat,
+    images: [shot('crm-ilustracion', 'Ilustración de un tablero de averías')],
   },
   {
     id: 'inventario',
     title: 'Inventario en el móvil',
     description:
-      'Aplicación móvil para controlar el inventario y preparar pedidos en el almacén.',
+      'Aplicación móvil para controlar el inventario y preparar pedidos en el almacén. Hecha para una empresa: la imagen es una ilustración.',
     category: 'Mobile',
     tags: ['Mobile', 'Gestión', 'Picking'],
-    images: pickingImage,
+    images: [shot('inventario-ilustracion', 'Ilustración de un pedido que se prepara con el móvil')],
   },
 ]
