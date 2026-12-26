@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Button } from '@heroui/react'
 import { ArrowRight } from 'lucide-react'
+import { HeroBackdrop } from '#/components/hero/HeroBackdrop'
 import { HeroPortrait } from '#/components/hero/HeroPortrait'
 import { RotatingText } from '#/components/motion/RotatingText'
 
@@ -11,21 +13,12 @@ const stack = [
 ]
 
 export function HeroSection() {
+  // Una sola pausa para todo lo que se mueve en la portada.
+  const [paused, setPaused] = useState(false)
+
   return (
     <section className="relative isolate flex items-center overflow-hidden px-4 pb-20 pt-14 sm:px-8 lg:min-h-svh lg:py-16">
-      {/* Fondo: cuadrícula que se desvanece y dos luces del color de marca. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-[size:64px_64px] opacity-50 [mask-image:radial-gradient(ellipse_70%_70%_at_65%_45%,#000,transparent)]"
-      />
-      <div
-        aria-hidden
-        className="absolute -left-40 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,oklch(78%_0.16_225/0.16),transparent_70%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute -bottom-40 right-0 -z-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,oklch(60%_0.2_275/0.14),transparent_70%)]"
-      />
+      <HeroBackdrop paused={paused} />
 
       <div className="mx-auto w-full max-w-6xl">
         <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
@@ -81,7 +74,7 @@ export function HeroSection() {
           </div>
 
           <div className="animate-rise [animation-delay:120ms] lg:col-span-5">
-            <HeroPortrait />
+            <HeroPortrait paused={paused} onTogglePaused={() => setPaused(!paused)} />
           </div>
         </div>
       </div>

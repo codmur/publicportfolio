@@ -9,13 +9,17 @@ import type { HeroScene } from './scene'
  * Three.js se descarga aparte cuando la página ya se ve. Si falla, o no hay
  * WebGL, queda la foto con su halo, que no depende de JavaScript.
  */
-export function HeroPortrait() {
+interface Props {
+  paused: boolean
+  onTogglePaused: () => void
+}
+
+export function HeroPortrait({ paused, onTogglePaused }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const photoRef = useRef<HTMLImageElement>(null)
   const sceneRef = useRef<HeroScene | null>(null)
   const reducedMotion = useReducedMotion()
   const [ready, setReady] = useState(false)
-  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -38,10 +42,9 @@ export function HeroPortrait() {
     }
   }, [reducedMotion])
 
-  const togglePaused = () => {
-    sceneRef.current?.setPaused(!paused)
-    setPaused(!paused)
-  }
+  useEffect(() => {
+    sceneRef.current?.setPaused(paused)
+  }, [paused, ready])
 
   return (
     <div className="relative mx-auto w-full max-w-[16.5rem] pb-[22%] sm:max-w-[21rem] lg:w-[90%] lg:max-w-[23rem]">
@@ -77,7 +80,7 @@ export function HeroPortrait() {
       {ready && !reducedMotion && (
         <button
           type="button"
-          onClick={togglePaused}
+          onClick={onTogglePaused}
           aria-label={paused ? 'Reanudar la animación' : 'Pausar la animación'}
           className="absolute bottom-0 right-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/70 text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
         >
