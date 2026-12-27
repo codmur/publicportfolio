@@ -16,6 +16,17 @@ export const projectsEn: Record<string, Translation> = {
     ],
     alts: ['Landing page', 'Yearly summary with sample data', 'Step-by-step filing guide', '3D scene in the privacy section'],
   },
+  relevo: {
+    description:
+      'Prepares an encrypted plan so your family can find your crypto when you are gone. It only opens when several of the keys you hand out are put together, and everything happens in the browser, with no sign-up.',
+    summary: 'An encrypted plan so your family can find your crypto.',
+    highlights: [
+      'You hand out keys and decide how many it takes to open it',
+      'Your family opens it offline and sees the steps to follow',
+      'No sign-up: nothing leaves your browser',
+    ],
+    alts: ['Home page', 'Sample plan opened with two keys', 'Interactive explanation of how it works', 'Handing out keys, with sample data'],
+  },
   findyourpilot: {
     description:
       'A map of drone pilot services in Spain. Clients search by area and category and contact the pilot directly.',
@@ -26,14 +37,18 @@ export const projectsEn: Record<string, Translation> = {
   rag: {
     title: 'RAG assistant for websites',
     description:
-      "A chat that answers using only each site's documentation and cites its sources.",
+      "A chat that answers using only each site's documentation and cites its sources. The team can also look up business data.",
     summary: 'A chat for your website that answers from your own documentation.',
-    highlights: ['Cites the source of every answer', "Answers only from that site's content", 'Added with a single tag'],
-    alts: ['Test answer with a table and cited sources'],
+    highlights: ["Answers only from that site's content and cites the source", 'The team can also look up orders and users', 'Added with a single tag'],
+    alts: ['Test answer with a table and cited sources', 'Team query with sample data'],
   },
   bgremover: {
     description: 'Removes the background from a photo with AI. Upload it, download it cut out, in Spanish or English.',
     alts: ['Home page with a before and after slider'],
+  },
+  'edicion-unica': {
+    description: 'Turns a photo of your pet into a collectible figure with AI, inside its box and with its name on it.',
+    alts: ['Sample figure in its box', 'The same pet in an 80s-style blister pack'],
   },
   'victoria-seguros': {
     description: 'Website for an insurance broker, built to bring in clients: one page per policy and a quote request.',
@@ -87,6 +102,7 @@ export const termsEn: Record<string, string> = {
   Rendimiento: 'Performance',
   'SEO local': 'Local SEO',
   Gestión: 'Management',
+  Criptografía: 'Cryptography',
   'API REST': 'REST API',
   'Lo que se ve': 'What you see',
   'Lo que hay detrás': "What's behind it",
