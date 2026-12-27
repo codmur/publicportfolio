@@ -20,6 +20,7 @@ export type ProjectCategory =
   | 'Backend'
   | 'Automatización'
   | 'Mobile'
+  | 'Juego'
 
 export interface Project {
   id: string
@@ -226,6 +227,20 @@ export const defaultProjects: Project[] = [
       shot('conversation-ai-resumen', 'Resumen con decisiones y tareas'),
       shot('conversation-ai-texto', 'Transcripción con el minuto de cada frase'),
       shot('conversation-ai-grabar', 'Texto en directo mientras se graba'),
+    ],
+  },
+  {
+    id: 'faros',
+    title: 'FAROS',
+    description:
+      'Juego de supervivencia en pixel art. De día exploras la isla y recoges materiales; de noche defiendes el faro de las criaturas del mar. Los gráficos y el sonido se generan por código.',
+    category: 'Juego',
+    tags: ['Phaser', 'TypeScript', 'Pixel art', 'Capacitor', 'Tauri'],
+    liveUrl: 'https://hilarious-eclair-47c1cf.netlify.app/',
+    images: [
+      shot('faros-portada', 'Menú del juego'),
+      shot('faros-dia', 'La isla de día'),
+      shot('faros-noche', 'La primera noche, con el faro encendido'),
     ],
   },
   {
