@@ -81,6 +81,27 @@ export const defaultProjects: Project[] = [
     ],
   },
   {
+    id: 'relevo',
+    title: 'Relevo',
+    description:
+      'Prepara un plan cifrado para que tu familia encuentre tus criptomonedas cuando faltes. Se abre sólo juntando varias de las llaves que repartes, y todo se hace en el navegador, sin registro.',
+    summary: 'Un plan cifrado para que tu familia encuentre tus criptomonedas.',
+    highlights: [
+      'Repartes llaves y tú decides cuántas hacen falta para abrirlo',
+      'Tu familia lo abre sin conexión y ve los pasos a seguir',
+      'Sin registro: nada sale de tu navegador',
+    ],
+    category: 'Frontend',
+    tags: ['React', 'TypeScript', 'HeroUI', 'Criptografía', 'Docker'],
+    liveUrl: 'https://relevo.p3n4lv3r.es',
+    images: [
+      shot('relevo-portada', 'Portada'),
+      shot('relevo-demo', 'Plan de ejemplo abierto con dos llaves'),
+      shot('relevo-pasos', 'Explicación interactiva de cómo funciona'),
+      shot('relevo-personas', 'Reparto de llaves con datos de ejemplo'),
+    ],
+  },
+  {
     id: 'findyourpilot',
     title: 'FindYourPilot',
     description:
@@ -103,16 +124,19 @@ export const defaultProjects: Project[] = [
     id: 'rag',
     title: 'Asistente RAG para webs',
     description:
-      'Chat que responde usando sólo la documentación de cada web y cita sus fuentes. API con búsqueda híbrida, reranking y respuestas en streaming, más un widget que se inserta con una etiqueta script.',
+      'Chat que responde usando sólo la documentación de cada web y cita sus fuentes. API con búsqueda híbrida, reranking y respuestas en streaming, más un widget que se inserta con una etiqueta script. El equipo puede consultar además datos del negocio.',
     summary: 'Un chat para tu web que responde con tu propia documentación.',
     highlights: [
-      'Cita la fuente de cada respuesta',
-      'Contesta sólo con el contenido de esa web',
+      'Contesta sólo con el contenido de esa web y cita la fuente',
+      'El equipo también puede consultar pedidos y usuarios',
       'Se añade con una sola etiqueta',
     ],
     category: 'IA',
     tags: ['Claude API', 'Fastify', 'PostgreSQL', 'pgvector', 'React'],
-    images: [shot('rag-chat', 'Respuesta de prueba con tabla y fuentes citadas')],
+    images: [
+      shot('rag-chat', 'Respuesta de prueba con tabla y fuentes citadas'),
+      shot('rag-equipo', 'Consulta del equipo con datos de ejemplo'),
+    ],
   },
   {
     id: 'bgremover',
@@ -124,6 +148,18 @@ export const defaultProjects: Project[] = [
     githubUrl: 'https://github.com/codmur/removebackgroung',
     liveUrl: 'https://bgremove.p3n4lv3r.es/',
     images: [shot('bgremover-portada', 'Portada con comparador de antes y después')],
+  },
+  {
+    id: 'edicion-unica',
+    title: 'Edición Única',
+    description:
+      'Convierte la foto de tu mascota en una figura de colección con IA, dentro de su caja y con su nombre.',
+    category: 'IA',
+    tags: ['Node.js', 'JavaScript', 'fal.ai'],
+    images: [
+      shot('edicion-unica-inicio', 'Figura de ejemplo en su caja'),
+      shot('edicion-unica-blister', 'La misma mascota en un blíster de los años 80'),
+    ],
   },
   {
     id: 'victoria-seguros',
