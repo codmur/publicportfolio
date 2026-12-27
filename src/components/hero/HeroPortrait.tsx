@@ -5,7 +5,7 @@ import { useT } from '#/i18n'
 import type { HeroScene } from './scene'
 
 /**
- * Foto rodeada de los logos en 3D, sobre unos contenedores que se despliegan.
+ * Foto rodeada de los logos en 3D, detrás de un portátil que enseña lo que hago.
  *
  * Three.js se descarga aparte cuando la página ya se ve. Si falla, o no hay
  * WebGL, queda la foto con su halo, que no depende de JavaScript.

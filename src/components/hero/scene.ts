@@ -16,11 +16,11 @@ import {
   WebGLRenderer,
 } from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { createContainers } from './containers'
 import { createFigures } from './figures'
+import { createLaptop } from './laptop'
 
-/** Altura del servidor con los contenedores: a los pies de la foto. */
-const CONTAINERS_Y = -0.56
+/** Altura de la base del portátil: a los pies de la foto. */
+const LAPTOP_Y = -0.615
 const DUST = 90
 const FOV = 32
 
@@ -55,7 +55,7 @@ export function createHeroScene({ canvas, photo, still }: Options): HeroScene {
   pmrem.dispose()
 
   const camera = new PerspectiveCamera(FOV, 1, 1, 10_000)
-  // Figuras y contenedores giran con el ratón; la silueta no, para seguir
+  // Figuras y portátil giran con el ratón; la silueta no, para seguir
   // alineada con la foto.
   const world = new Group()
   scene.add(world)
@@ -80,8 +80,8 @@ export function createHeroScene({ canvas, photo, still }: Options): HeroScene {
   })
 
   const figures = createFigures()
-  const containers = createContainers(() => draw())
-  world.add(figures.group, containers.group)
+  const laptop = createLaptop(() => draw())
+  world.add(figures.group, laptop.group)
 
   // ── Polvo ─────────────────────────────────────────────────────────────────
   const dustMaterial = new PointsMaterial({ transparent: true, depthWrite: false })
@@ -131,7 +131,7 @@ export function createHeroScene({ canvas, photo, still }: Options): HeroScene {
     silhouette.scale.set(width, target.height, 1)
     world.position.set(x, y, 0)
     world.scale.setScalar(width)
-    containers.group.position.set(0, CONTAINERS_Y, 0.3)
+    laptop.group.position.set(0, LAPTOP_Y, 0.3)
     dustMaterial.size = width * 0.006
     draw()
   }
@@ -145,7 +145,7 @@ export function createHeroScene({ canvas, photo, still }: Options): HeroScene {
     if (disposed) return
     const clock = still ? null : time
     figures.update(clock, delta)
-    containers.update(clock)
+    laptop.update(clock)
     dust.rotation.y = Math.sin(time * 0.1) * 0.12
     renderer.render(scene, camera)
   }
@@ -214,7 +214,7 @@ export function createHeroScene({ canvas, photo, still }: Options): HeroScene {
       window.removeEventListener('pointermove', onPointer)
       window.removeEventListener('pointerdown', onPointer)
       figures.dispose()
-      containers.dispose()
+      laptop.dispose()
       photoTexture.dispose()
       environment.dispose()
       silhouette.geometry.dispose()
