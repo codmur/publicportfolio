@@ -1,1 +1,0 @@
-import{t as e}from"./AboutPage-GFx92RUu.js";var t=e;export{t as component};
