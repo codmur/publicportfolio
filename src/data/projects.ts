@@ -151,6 +151,20 @@ export const defaultProjects: Project[] = [
     images: [shot('bgremover-portada', 'Portada con comparador de antes y después')],
   },
   {
+    id: 'trasluz',
+    title: 'Trasluz',
+    description:
+      'Esconde un texto o un archivo dentro de una foto. A simple vista no cambia, y sólo se lee con la contraseña. Todo se cifra en el navegador, sin registro.',
+    category: 'Frontend',
+    tags: ['React', 'TypeScript', 'HeroUI', 'Criptografía', 'Docker'],
+    liveUrl: 'https://trasluz.p3n4lv3r.es',
+    images: [
+      shot('trasluz-portada', 'Portada'),
+      shot('trasluz-lista', 'Foto con un mensaje escondido, lista para descargar'),
+      shot('trasluz-leer', 'Mensaje recuperado con la contraseña'),
+    ],
+  },
+  {
     id: 'edicion-unica',
     title: 'Edición Única',
     description:

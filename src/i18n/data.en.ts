@@ -46,6 +46,11 @@ export const projectsEn: Record<string, Translation> = {
     description: 'Removes the background from a photo with AI. Upload it, download it cut out, in Spanish or English.',
     alts: ['Home page with a before and after slider'],
   },
+  trasluz: {
+    description:
+      'Hides a text or a file inside a photo. It looks the same to the naked eye and can only be read with the password. Everything is encrypted in the browser, with no sign-up.',
+    alts: ['Home page', 'Photo with a hidden message, ready to download', 'Message recovered with the password'],
+  },
   'edicion-unica': {
     description: 'Turns a photo of your pet into a collectible figure with AI, inside its box and with its name on it.',
     alts: ['Sample figure in its box', 'The same pet in an 80s-style blister pack'],
