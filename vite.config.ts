@@ -43,6 +43,7 @@ const config = defineConfig({
         ),
         { path: '/en/', sitemap: { exclude: true } },
         { path: '/CV-JuanPS.pdf', sitemap: { exclude: true } },
+        { path: '/CV-JuanPS-EN.pdf', sitemap: { exclude: true } },
       ],
       prerender: {
         // Crawl all links automatically — no manual route list needed
