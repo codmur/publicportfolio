@@ -199,6 +199,20 @@ export const defaultProjects: Project[] = [
     images: [shot('arteqr-galeria', 'Galería de códigos QR generados')],
   },
   {
+    id: 'conversation-ai',
+    title: 'Conversation AI',
+    description:
+      'Graba una conversación, muestra el texto en directo y la resume en decisiones, tareas y fechas.',
+    category: 'IA',
+    tags: ['React', 'PWA', 'Express', 'PostgreSQL', 'OpenAI'],
+    images: [
+      shot('conversation-ai-movil', 'Grabación, resumen y transcripción en el móvil'),
+      shot('conversation-ai-resumen', 'Resumen con decisiones y tareas'),
+      shot('conversation-ai-texto', 'Transcripción con el minuto de cada frase'),
+      shot('conversation-ai-grabar', 'Texto en directo mientras se graba'),
+    ],
+  },
+  {
     id: 'n8n',
     title: 'Automatizaciones con n8n',
     description:
@@ -228,20 +242,6 @@ export const defaultProjects: Project[] = [
     tags: ['TanStack Start', 'HeroUI', 'Tailwind CSS', 'UI/UX'],
     liveUrl: 'https://estheliaeventos.com/',
     images: [shot('esthelia-portada', 'Portada')],
-  },
-  {
-    id: 'conversation-ai',
-    title: 'Conversation AI',
-    description:
-      'Graba una conversación, muestra el texto en directo y la resume en decisiones, tareas y fechas.',
-    category: 'IA',
-    tags: ['React', 'PWA', 'Express', 'PostgreSQL', 'OpenAI'],
-    images: [
-      shot('conversation-ai-movil', 'Grabación, resumen y transcripción en el móvil'),
-      shot('conversation-ai-resumen', 'Resumen con decisiones y tareas'),
-      shot('conversation-ai-texto', 'Transcripción con el minuto de cada frase'),
-      shot('conversation-ai-grabar', 'Texto en directo mientras se graba'),
-    ],
   },
   {
     id: 'faros',
