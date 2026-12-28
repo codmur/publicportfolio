@@ -5,7 +5,7 @@ import { FileText, Menu } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import { LanguageSwitch } from './LanguageSwitch'
 import { Wordmark } from './Wordmark'
-import { localePath, useLocale } from '#/i18n'
+import { localePath, useLocale, useT } from '#/i18n'
 
 /**
  * TopBar — shown only on mobile (md:hidden).
@@ -13,6 +13,7 @@ import { localePath, useLocale } from '#/i18n'
  */
 export default function TopBar() {
   const home = localePath(useLocale(), '/')
+  const { cvFile } = useT().nav
 
   return (
     <header className="sticky top-0 z-40 flex items-center justify-between border-b border-border/40 bg-background/80 px-4 py-3 backdrop-blur-md md:hidden">
@@ -29,7 +30,7 @@ export default function TopBar() {
         <LanguageSwitch />
         <ThemeToggle />
 
-        <a href="/CV-JuanPS.pdf" download="CV-JuanPS.pdf" className="no-underline max-sm:hidden">
+        <a href={`/${cvFile}`} download={cvFile} className="no-underline max-sm:hidden">
           <Button
             size="sm"
             variant="outline"

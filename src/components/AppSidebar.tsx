@@ -169,8 +169,8 @@ export function SidebarInner() {
 							</div>
 							<div className="flex items-center gap-2">
 								<a
-									href="/CV-JuanPS.pdf"
-									download="CV-JuanPS.pdf"
+									href={`/${t.cvFile}`}
+									download={t.cvFile}
 									className="flex-1"
 								>
 									<Button

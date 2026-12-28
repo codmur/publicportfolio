@@ -56,6 +56,7 @@ pnpm dev          # http://localhost:3000
 | `pnpm preview` | Sirve el build de producción en local |
 | `pnpm typecheck` | `tsc --noEmit` — debe pasar limpio antes de commitear |
 | `pnpm test` | Vitest |
+| `pnpm cv` | Genera los CV en PDF en `public/` (necesita Chrome o Edge) |
 
 ## Estructura del proyecto
 
@@ -177,11 +178,12 @@ PDF del CV, que no son URLs indexables), están en el array `pages` de
 | La trayectoria / timeline | `src/components/Timeline.tsx` |
 | Título o descripción de una página | El `seo({...})` de esa ruta |
 | Datos de contacto o el schema `Person` | `src/lib/seo.ts` |
+| El CV en PDF (español e inglés) | `cv/content.mjs`, y después `pnpm cv` |
 | Colores del tema | `src/styles.css` (bloques `:root` y `.dark`) |
 
 Las capturas nuevas van en `public/projects` (WebP de 1280×800) y se declaran con
-`shot()`; las antiguas siguen en **Cloudinary**. El CV (`public/CV-JuanPS.pdf`) y
-los logos son locales. Un proyecto sin `liveUrl` no muestra enlace a la web.
+`shot()`; las antiguas siguen en **Cloudinary**. Los CV
+(`public/CV-JuanPS.pdf` y `CV-JuanPS-EN.pdf`) y los logos son locales. Un proyecto sin `liveUrl` no muestra enlace a la web.
 
 ### Animaciones
 

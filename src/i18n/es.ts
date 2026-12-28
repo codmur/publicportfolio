@@ -11,6 +11,7 @@ export const es = {
     resources: 'Recursos',
     actions: 'Acciones',
     cv: 'Descargar CV',
+    cvFile: 'CV-JuanPS.pdf',
     write: 'Escríbeme',
     themeAuto: 'Tema automático. Pulsa para usar el claro.',
     themeLight: 'Tema claro. Pulsa para usar el oscuro.',
