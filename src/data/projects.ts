@@ -190,13 +190,19 @@ export const defaultProjects: Project[] = [
     ],
   },
   {
-    id: 'arteqr',
-    title: 'arteqr',
+    id: 'qrte',
+    title: 'qrte',
     description:
-      'Convierte un código QR en una ilustración hecha con IA y comprueba que se puede escanear antes de darla por buena.',
-    category: 'IA',
-    tags: ['Python', 'OpenCV', 'fal.ai'],
-    images: [shot('arteqr-galeria', 'Galería de códigos QR generados')],
+      'Ilustraciones únicas con un código QR dentro. El comprador cambia adónde lleva cuando quiere, sin volver a imprimirla, y ve cuántas veces se escanea.',
+    category: 'Full Stack',
+    tags: ['Node.js', 'Fastify', 'SQLite', 'Docker', 'UI/UX'],
+    liveUrl: 'https://qrte.es',
+    images: [
+      shot('qrte-portada', 'Portada'),
+      shot('qrte-piezas', 'Piezas a la venta'),
+      shot('qrte-panel', 'Panel de ejemplo para cambiar el destino y ver los escaneos'),
+      shot('qrte-como', 'Explicación de lo que pasa al escanear una pieza'),
+    ],
   },
   {
     id: 'conversation-ai',
@@ -211,6 +217,15 @@ export const defaultProjects: Project[] = [
       shot('conversation-ai-texto', 'Transcripción con el minuto de cada frase'),
       shot('conversation-ai-grabar', 'Texto en directo mientras se graba'),
     ],
+  },
+  {
+    id: 'arteqr',
+    title: 'arteqr',
+    description:
+      'Convierte un código QR en una ilustración hecha con IA y comprueba que se puede escanear antes de darla por buena.',
+    category: 'IA',
+    tags: ['Python', 'OpenCV', 'fal.ai'],
+    images: [shot('arteqr-galeria', 'Galería de códigos QR generados')],
   },
   {
     id: 'n8n',

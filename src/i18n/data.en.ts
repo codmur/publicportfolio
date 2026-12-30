@@ -59,6 +59,11 @@ export const projectsEn: Record<string, Translation> = {
     description: 'Website for an insurance broker, built to bring in clients: one page per policy and a quote request.',
     alts: ['Home page', 'Types of insurance available'],
   },
+  qrte: {
+    description:
+      'One-of-a-kind illustrations with a QR code inside. The buyer can change where it leads at any time, without reprinting it, and see how often it is scanned.',
+    alts: ['Home page', 'Pieces for sale', 'Sample panel to change the destination and see the scans', 'What happens when a piece is scanned'],
+  },
   arteqr: {
     description: 'Turns a QR code into an AI illustration and checks that it still scans before accepting it.',
     alts: ['Gallery of generated QR codes'],
