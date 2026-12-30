@@ -1,0 +1,1 @@
+import{t as e}from"./AboutPage-D2YaH-UO.js";var t=e;export{t as component};
