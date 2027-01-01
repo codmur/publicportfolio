@@ -19,12 +19,6 @@ export const projectsEn: Record<string, Translation> = {
   relevo: {
     description:
       'Prepares an encrypted plan so your family can find your crypto when you are gone. It only opens when several of the keys you hand out are put together, and everything happens in the browser, with no sign-up.',
-    summary: 'An encrypted plan so your family can find your crypto.',
-    highlights: [
-      'You hand out keys and decide how many it takes to open it',
-      'Your family opens it offline and sees the steps to follow',
-      'No sign-up: nothing leaves your browser',
-    ],
     alts: ['Home page', 'Sample plan opened with two keys', 'Interactive explanation of how it works', 'Handing out keys, with sample data'],
   },
   findyourpilot: {
