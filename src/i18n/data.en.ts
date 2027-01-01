@@ -64,10 +64,6 @@ export const projectsEn: Record<string, Translation> = {
       'One-of-a-kind illustrations with a QR code inside. The buyer can change where it leads at any time, without reprinting it, and see how often it is scanned.',
     alts: ['Home page', 'Pieces for sale', 'Sample panel to change the destination and see the scans', 'What happens when a piece is scanned'],
   },
-  arteqr: {
-    description: 'Turns a QR code into an AI illustration and checks that it still scans before accepting it.',
-    alts: ['Gallery of generated QR codes'],
-  },
   n8n: {
     title: 'n8n automations',
     description: "Workflows that move data between a company's tools so nobody has to do it by hand.",
@@ -94,11 +90,6 @@ export const projectsEn: Record<string, Translation> = {
   vencimientos: {
     title: 'Contract expiry alerts',
     description: 'Sends a WhatsApp message and an email when a contract is about to expire.',
-  },
-  correo: {
-    title: 'Email sending API',
-    description: 'A service that sends automatic emails and campaigns from any of the company’s applications.',
-    alts: ['Screenshot'],
   },
   'crm-sat': {
     title: 'CRM for technical support',

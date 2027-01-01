@@ -54,11 +54,6 @@ const n8nImages = [
   },
 ]
 
-const apiRestNode = [
-  { alt: "Captura 1", src: "https://res.cloudinary.com/dtdpzsppb/image/upload/f_auto,q_auto,w_1280/v1783600258/Captura_de_pantalla_2026-07-09_143036_zg1pfb.png" },
-
-]
-
 export const defaultProjects: Project[] = [
   {
     id: 'hodlienda',
@@ -219,15 +214,6 @@ export const defaultProjects: Project[] = [
     ],
   },
   {
-    id: 'arteqr',
-    title: 'arteqr',
-    description:
-      'Convierte un código QR en una ilustración hecha con IA y comprueba que se puede escanear antes de darla por buena.',
-    category: 'IA',
-    tags: ['Python', 'OpenCV', 'fal.ai'],
-    images: [shot('arteqr-galeria', 'Galería de códigos QR generados')],
-  },
-  {
     id: 'n8n',
     title: 'Automatizaciones con n8n',
     description:
@@ -279,15 +265,6 @@ export const defaultProjects: Project[] = [
       'Avisa por WhatsApp y correo cuando un contrato está a punto de vencer.',
     category: 'Automatización',
     tags: ['WhatsApp API', 'Mailing', 'Cron'],
-  },
-  {
-    id: 'correo',
-    title: 'API de envío de correo',
-    description:
-      'Servicio que envía correos automáticos y campañas desde cualquier aplicación de la empresa.',
-    category: 'Backend',
-    tags: ['Node.js', 'Mailer', 'API REST'],
-    images: apiRestNode,
   },
   {
     id: 'crm-sat',
