@@ -82,27 +82,6 @@ export const defaultProjects: Project[] = [
     ],
   },
   {
-    id: 'relevo',
-    title: 'Relevo',
-    description:
-      'Prepara un plan cifrado para que tu familia encuentre tus criptomonedas cuando faltes. Se abre sólo juntando varias de las llaves que repartes, y todo se hace en el navegador, sin registro.',
-    summary: 'Un plan cifrado para que tu familia encuentre tus criptomonedas.',
-    highlights: [
-      'Repartes llaves y tú decides cuántas hacen falta para abrirlo',
-      'Tu familia lo abre sin conexión y ve los pasos a seguir',
-      'Sin registro: nada sale de tu navegador',
-    ],
-    category: 'Frontend',
-    tags: ['React', 'TypeScript', 'HeroUI', 'Criptografía', 'Docker'],
-    liveUrl: 'https://relevo.p3n4lv3r.es',
-    images: [
-      shot('relevo-portada', 'Portada'),
-      shot('relevo-demo', 'Plan de ejemplo abierto con dos llaves'),
-      shot('relevo-pasos', 'Explicación interactiva de cómo funciona'),
-      shot('relevo-personas', 'Reparto de llaves con datos de ejemplo'),
-    ],
-  },
-  {
     id: 'findyourpilot',
     title: 'FindYourPilot',
     description:
@@ -235,6 +214,21 @@ export const defaultProjects: Project[] = [
     category: 'Automatización',
     tags: ['n8n', 'APIs', 'Webhooks', 'RAG'],
     images: n8nImages,
+  },
+  {
+    id: 'relevo',
+    title: 'Relevo',
+    description:
+      'Prepara un plan cifrado para que tu familia encuentre tus criptomonedas cuando faltes. Se abre sólo juntando varias de las llaves que repartes, y todo se hace en el navegador, sin registro.',
+    category: 'Frontend',
+    tags: ['React', 'TypeScript', 'HeroUI', 'Criptografía', 'Docker'],
+    liveUrl: 'https://relevo.p3n4lv3r.es',
+    images: [
+      shot('relevo-portada', 'Portada'),
+      shot('relevo-demo', 'Plan de ejemplo abierto con dos llaves'),
+      shot('relevo-pasos', 'Explicación interactiva de cómo funciona'),
+      shot('relevo-personas', 'Reparto de llaves con datos de ejemplo'),
+    ],
   },
   {
     id: 'grepevic',
