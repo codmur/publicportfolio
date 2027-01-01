@@ -36,6 +36,11 @@ export const projectsEn: Record<string, Translation> = {
     highlights: ["Answers only from that site's content and cites the source", 'The team can also look up orders and users', 'Added with a single tag'],
     alts: ['Test answer with a table and cited sources', 'Team query with sample data'],
   },
+  rastro: {
+    description:
+      'An SEO tool I built for my own websites. It checks them the way a search engine would, adds data from Google and says what to fix first. It also works from Claude.',
+    alts: ['Task list in order, with sample data', 'Clicks and appearances on Google, with sample data', 'Problems found on a sample website', 'Keywords saved for a sample website'],
+  },
   bgremover: {
     description: 'Removes the background from a photo with AI. Upload it, download it cut out, in Spanish or English.',
     alts: ['Home page with a before and after slider'],
