@@ -1,1 +1,0 @@
-import{t as e}from"./AboutPage-kjQZ08bk.js";var t=e;export{t as component};

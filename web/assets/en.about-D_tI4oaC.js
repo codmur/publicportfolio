@@ -1,0 +1,1 @@
+import{t as e}from"./AboutPage-BvaFw_6w.js";var t=e;export{t as component};
