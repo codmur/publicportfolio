@@ -114,6 +114,49 @@ export const defaultProjects: Project[] = [
     ],
   },
   {
+    id: 'relevo',
+    title: 'Relevo',
+    description:
+      'Prepara un plan cifrado para que tu familia encuentre tus criptomonedas cuando faltes. Se abre sólo juntando varias de las llaves que repartes, y todo se hace en el navegador, sin registro.',
+    category: 'Frontend',
+    tags: ['React', 'TypeScript', 'HeroUI', 'Criptografía', 'Docker'],
+    liveUrl: 'https://relevo.p3n4lv3r.es',
+    images: [
+      shot('relevo-portada', 'Portada'),
+      shot('relevo-demo', 'Plan de ejemplo abierto con dos llaves'),
+      shot('relevo-pasos', 'Explicación interactiva de cómo funciona'),
+      shot('relevo-personas', 'Reparto de llaves con datos de ejemplo'),
+    ],
+  },
+  {
+    id: 'faros',
+    title: 'FAROS',
+    description:
+      'Juego de supervivencia en pixel art. De día exploras la isla y recoges materiales; de noche defiendes el faro de las criaturas del mar. Los gráficos y el sonido se generan por código.',
+    category: 'Juego',
+    tags: ['Phaser', 'TypeScript', 'Pixel art', 'Capacitor', 'Tauri'],
+    liveUrl: 'https://hilarious-eclair-47c1cf.netlify.app/',
+    images: [
+      shot('faros-portada', 'Menú del juego'),
+      shot('faros-dia', 'La isla de día'),
+      shot('faros-noche', 'La primera noche, con el faro encendido'),
+    ],
+  },
+  {
+    id: 'rastro',
+    title: 'Rastro',
+    description:
+      'Herramienta SEO que hice para mis propias webs. Las revisa como un buscador, las cruza con los datos de Google y dice qué arreglar primero. Se maneja también desde Claude.',
+    category: 'Full Stack',
+    tags: ['React', 'TypeScript', 'Fastify', 'SQLite', 'MCP'],
+    images: [
+      shot('rastro-tareas', 'Lista de tareas por orden, con datos de ejemplo'),
+      shot('rastro-busquedas', 'Clics y apariciones en Google, con datos de ejemplo'),
+      shot('rastro-auditoria', 'Problemas encontrados en una web de ejemplo'),
+      shot('rastro-palabras', 'Palabras clave guardadas de una web de ejemplo'),
+    ],
+  },
+  {
     id: 'bgremover',
     title: 'BgRemover',
     description:
@@ -202,21 +245,6 @@ export const defaultProjects: Project[] = [
     images: n8nImages,
   },
   {
-    id: 'relevo',
-    title: 'Relevo',
-    description:
-      'Prepara un plan cifrado para que tu familia encuentre tus criptomonedas cuando faltes. Se abre sólo juntando varias de las llaves que repartes, y todo se hace en el navegador, sin registro.',
-    category: 'Frontend',
-    tags: ['React', 'TypeScript', 'HeroUI', 'Criptografía', 'Docker'],
-    liveUrl: 'https://relevo.p3n4lv3r.es',
-    images: [
-      shot('relevo-portada', 'Portada'),
-      shot('relevo-demo', 'Plan de ejemplo abierto con dos llaves'),
-      shot('relevo-pasos', 'Explicación interactiva de cómo funciona'),
-      shot('relevo-personas', 'Reparto de llaves con datos de ejemplo'),
-    ],
-  },
-  {
     id: 'grepevic',
     title: 'GREPEVIC',
     description:
@@ -237,20 +265,6 @@ export const defaultProjects: Project[] = [
     tags: ['TanStack Start', 'HeroUI', 'Tailwind CSS', 'UI/UX'],
     liveUrl: 'https://estheliaeventos.com/',
     images: [shot('esthelia-portada', 'Portada')],
-  },
-  {
-    id: 'faros',
-    title: 'FAROS',
-    description:
-      'Juego de supervivencia en pixel art. De día exploras la isla y recoges materiales; de noche defiendes el faro de las criaturas del mar. Los gráficos y el sonido se generan por código.',
-    category: 'Juego',
-    tags: ['Phaser', 'TypeScript', 'Pixel art', 'Capacitor', 'Tauri'],
-    liveUrl: 'https://hilarious-eclair-47c1cf.netlify.app/',
-    images: [
-      shot('faros-portada', 'Menú del juego'),
-      shot('faros-dia', 'La isla de día'),
-      shot('faros-noche', 'La primera noche, con el faro encendido'),
-    ],
   },
   {
     id: 'vencimientos',
